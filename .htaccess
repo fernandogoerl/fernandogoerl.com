@@ -15,7 +15,7 @@ RewriteRule (^|/)\.git - [F]
 RewriteRule ^README\.md$ - [F]
 
 <IfModule mod_headers.c>
-<FilesMatch "(\.html|(sw|service-worker)\.js)$">
+<FilesMatch "\.(html|css|js|webmanifest)$">
   Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>

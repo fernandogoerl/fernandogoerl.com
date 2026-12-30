@@ -17,6 +17,10 @@ Edit the text in `index.html`. Bars in the career timeline take `--a` (start) an
 
 When a fact changes, also update the matching answer in `assets/ask.js`. Links like `[Numo](numo)` in an answer light up that job in the timeline.
 
+## Change the styles or scripts
+
+Raise the number in `site.css?v=2` and `ask.js?v=2` in both HTML pages, so browsers don't keep an old copy.
+
 ## Add a game
 
 1. Put it in its own folder, for example `games/my-game/`, with an `index.html`.
