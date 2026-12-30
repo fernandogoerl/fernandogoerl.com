@@ -1,0 +1,135 @@
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--gut:max(5vw,18px,env(safe-area-inset-left,0px),calc(50vw - 660px));--sun:#ffc42e;--sun2:#f2b10f;--tar:#383a44;--tar2:#2b2d36;--ink:#1c1d24;--blue:#0a49c4;--red:#ff3347;--paint:#fffdf5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--ink);font:400 17px/1.55 Overpass,"Highway Gothic",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+h3{font-size:22px;line-height:1.2;font-weight:800}
+:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;padding:12px 18px}
+.skip:focus{top:12px}
+.hero,.about,.road,.lot,.contact{padding-inline:var(--gut)}
+
+/* First screen: the name is painted on the road */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;overflow:clip}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:max(18px,env(safe-area-inset-top,0px)) 0;position:relative;z-index:2}
+nav a{display:flex;align-items:center;min-height:44px;padding:3px 16px 0;background:var(--blue);color:#fff;border-radius:8px;box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 4px #fff;font-weight:700;text-decoration:none}
+nav a:hover{background:#0b3a96}
+.street{position:relative;margin:clamp(70px,12vh,120px) calc(50% - 50vw) 0;padding:0 var(--gut);background:var(--tar);border-block:14px solid #fff4d2;box-shadow:0 12px 0 var(--sun2)}
+.street::after{content:"";position:absolute;inset:calc(50% - 4px) 0 auto;height:8px;background:repeating-linear-gradient(90deg,var(--paint) 0 60px,transparent 60px 104px)}
+h1{color:var(--paint);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;font-size:min(16.6vw,25svh,240px);line-height:1}
+h1 span{display:flex;align-items:center;height:1.3em}
+h1 span::first-line{line-height:1}
+.car{position:absolute;z-index:1;height:min(17vw,22svh,190px);border:0;padding:0;background:none}
+.car svg{display:block;height:100%}
+.c1{top:7%;left:0;width:auto;aspect-ratio:3;animation:pass 26s linear 3s infinite;transform:translateX(-110%)}
+@keyframes pass{0%{transform:translateX(-110%)}45%,100%{transform:translateX(calc(100vw + 20%))}}
+.c2{bottom:7%;right:var(--gut);aspect-ratio:2;cursor:pointer}
+.c2.beep{animation:beep .4s}
+@keyframes beep{25%{transform:translateX(-10px) rotate(-3deg)}60%{transform:translateX(8px) rotate(3deg)}}
+.lead{font-size:clamp(21px,2.6vw,32px);line-height:1.3;font-weight:700;max-width:25em;padding-block:clamp(40px,6vh,64px) 40px}
+.deco{position:absolute;width:var(--w);height:var(--w)}
+.d1{--w:clamp(110px,15vw,210px);right:4vw;top:-20px}
+.d2{--w:clamp(70px,9vw,130px);right:22vw;top:-26px}
+.d3{--w:clamp(80px,9vw,130px);right:7vw;bottom:14px}
+
+/* Licence card and skills sign */
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;padding-block:clamp(24px,4vw,56px) clamp(56px,8vw,110px)}
+.licence{background:#fff;border-radius:22px;box-shadow:0 10px 0 var(--sun2);padding:0 26px 26px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px 26px;align-content:start;overflow:hidden}
+.licence h2{grid-column:1/-1;margin-inline:-26px;padding:16px 26px 12px;background:var(--red);color:var(--ink);font-size:24px;letter-spacing:0}
+.licence img{width:100%;height:auto;border-radius:10px;display:block}
+.licence dl{display:grid;gap:12px;align-content:center}
+dt{font-size:14px;font-weight:600}
+.licence dt{color:#5c5e6b}
+.licence dd{font-size:21px;font-weight:800;line-height:1.2}
+.licence p{grid-column:1/-1}
+.sign{background:var(--blue);color:#fff;border-radius:22px;padding:34px 32px;box-shadow:inset 0 0 0 7px var(--blue),inset 0 0 0 12px #fff,0 10px 0 var(--sun2);display:flex;flex-direction:column;gap:22px}
+.sign h2{font-size:40px}
+.sign dl{display:grid;gap:20px}
+.sign dt{font-size:16px}
+.sign dd{font-size:21px;font-weight:700;line-height:1.35}
+
+/* The road. Its curve is drawn by site.js from where the stops land. */
+.road{position:relative;padding-block:0 170px}
+.road h2{position:relative}
+#track{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#track path{fill:none;stroke-linecap:round}
+.kerb{stroke:#fff4d2}.tar{stroke:var(--tar)}.dash{stroke:var(--paint);stroke-dasharray:26 24;stroke-width:5}
+#driver{position:absolute;left:0;top:0;width:var(--cw,130px);height:calc(var(--cw,130px)/2);margin:calc(var(--cw,130px)/-4) 0 0 calc(var(--cw,130px)/-2);will-change:transform;z-index:1}
+.road ol{position:relative;margin:60px 0 0;display:grid;gap:clamp(150px,12vw,170px)}
+.road li{width:40%}
+.road li:nth-child(even){margin-left:auto}
+time{display:block;font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.03em;margin-bottom:12px}
+.study time{font-size:clamp(30px,3.4vw,46px)}
+.road li p{margin-top:8px;max-width:34em}
+
+/* Parking lot */
+.lot{position:relative;background:var(--tar);color:var(--paint);padding-block:clamp(56px,7vw,100px);border-top:14px solid #fff4d2}
+.intro{font-size:20px;margin-top:8px}
+.lot :focus-visible,.contact :focus-visible{outline-color:var(--sun)}
+.bays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:8px solid var(--paint);border-right:8px solid var(--paint)}
+.bays li{border-left:8px solid var(--paint);padding:30px 24px 24px;display:flex;flex-direction:column}
+.bays li:nth-child(n+4){border-top:8px solid var(--paint)}
+.bays .wide{grid-column:span 2}
+.bays a{text-decoration:none;display:flex;flex-direction:column;gap:12px;flex:1;align-items:start}
+.bays svg{height:104px;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.bays .wide svg{height:230px}
+.bays a:hover svg{transform:translateX(16px)}
+.bays h3{font-size:30px;font-weight:900}
+.bays .wide h3{font-size:clamp(40px,5vw,64px);line-height:1}
+.bays p{max-width:32em}
+.go{margin-top:auto;display:inline-flex;align-items:center;min-height:48px;padding:4px 26px 0;border-radius:10px;background:var(--sun);color:var(--ink);font-weight:800;font-size:19px}
+.bays a:hover .go{background:#fff}
+details{margin-top:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* Contact */
+.contact{background:var(--blue);color:#fff;padding-block:clamp(56px,7vw,100px)}
+.contact ul{margin:30px 0 36px;border-top:3px solid #fff}
+.contact li a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;padding:18px 0 14px;border-bottom:3px solid #fff;font-size:clamp(20px,3.6vw,40px);line-height:1.2;font-weight:800;text-decoration:none;overflow-wrap:anywhere}
+.contact li a:hover{background:#0b3a96}
+.contact li span{font-size:18px;font-weight:600;width:6em}
+#print{font:inherit;font-weight:800;min-height:48px;padding:4px 22px 0;border:0;border-radius:10px;background:#fff;color:var(--blue);cursor:pointer}
+
+@media(max-width:900px){
+  .hero{min-height:0}.street{margin-top:56px}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .bays{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bays li:nth-child(n+2){border-top:8px solid var(--paint)}
+  .bays li:last-child:nth-child(even){grid-column:1/-1}
+}
+@media(max-width:700px){
+  nav{gap:6px}nav a{padding-inline:11px}
+  .d1{top:64px;right:-30px;--w:84px}.d2{top:62px;--w:56px}.d3{display:none}.street{margin-top:88px}
+  .c2{height:17vw}
+  .road ol{gap:76px}
+  .road li,.road li:nth-child(even){width:auto;margin-left:78px}
+  .road h2{margin-left:78px}
+  .bays{grid-template-columns:minmax(0,1fr)}
+  .bays .wide{grid-column:auto}
+  .licence{padding-inline:18px;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:18px}
+  .licence h2{margin-inline:-18px;padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c1,.c2.beep{animation:none}.bays svg{transition:none}}
+
+/* On paper it is a plain resume */
+@media print{
+  @page{margin:13mm 16mm}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.4}
+  nav,.car,.deco,#track,#driver,.skip,.licence img,.licence h2,.licence dl,.lot .go,details,#print,.bays svg,.intro{display:none!important}
+  .hero,.about,.road,.lot,.contact{display:block;min-height:0;padding:0;margin:0 0 9pt;background:none;color:#000;border:0}
+  .street{margin:0;padding:0;background:none;border:0;box-shadow:none}.street::after{display:none}
+  h1{color:#000;font-size:28pt;text-transform:none}h1 span{display:inline;height:auto}
+  .lead{font-size:12pt;padding:4pt 0 0;max-width:none}
+  .licence,.sign{display:block;background:none;color:#000;box-shadow:none;padding:0;margin:0 0 14pt}
+  h2,.sign h2{font-size:15pt;border-bottom:1pt solid #000;padding-bottom:3pt;margin-bottom:7pt;letter-spacing:0;max-width:none!important}
+  h3,.bays h3,.bays .wide h3{font-size:11.5pt;line-height:1.3}
+  .sign dl{display:block}.sign dl div{display:flex;gap:10pt}.sign dt{width:80pt;font-size:10.5pt}.sign dd{font-size:10.5pt;font-weight:400}
+  .road ol{display:block;margin:0}.road li,.road li:nth-child(even){width:auto;margin:0 0 6pt;break-inside:avoid}
+  time,.study time{font-size:10.5pt;letter-spacing:0;font-weight:600;margin:0}.road li p{margin:0;max-width:none}
+  .bays{display:block;border:0;margin:0}.bays li,.bays li:nth-child(n){border:0;padding:0;margin:0 0 7pt;break-inside:avoid}.bays a{display:block}.bays p{max-width:none}
+  body{display:flex;flex-direction:column}main{order:2}.contact{order:1;break-inside:avoid}.contact h2{display:none}.contact ul{border:0;margin:0}.contact li a{font-size:10.5pt;padding:0;border:0;font-weight:400}.contact li span{font-size:10.5pt}
+}

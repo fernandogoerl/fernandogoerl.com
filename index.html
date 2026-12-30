@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fernando Goerl, front-end web developer</title>
+<meta name="description" content="Resume and projects of Fernando Goerl, front-end web developer. Work history, skills, and games you can play in the browser.">
+<link rel="canonical" href="https://fernandogoerl.com/">
+<meta property="og:title" content="Fernando Goerl, front-end web developer">
+<meta property="og:description" content="My resume, and a parking lot full of projects you can open and play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fernandogoerl.com/">
+<meta property="og:image" content="https://fernandogoerl.com/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc42e">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#road">Skip to work history</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#road">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="street">
+    <h1><span>Fernando</span> <span>Goerl</span></h1>
+    <svg class="car c1" viewBox="0 0 300 100" aria-hidden="true"><use href="assets/sprite.svg#bus"/></svg>
+    <button class="car c2" id="honk" aria-label="Honk the horn"><svg viewBox="0 0 200 100" aria-hidden="true"><use href="assets/sprite.svg#main"/></svg></button>
+  </div>
+  <p class="lead">Front-end web developer. I build websites and web apps for work, and small games for fun.</p>
+  <svg class="deco d1" aria-hidden="true"><use href="assets/sprite.svg#tree"/></svg>
+  <svg class="deco d2" aria-hidden="true"><use href="assets/sprite.svg#tree"/></svg>
+  <svg class="deco d3" aria-hidden="true"><use href="assets/sprite.svg#bush"/></svg>
+</header>
+
+<main>
+<section class="about" id="about" aria-label="About me">
+  <div class="licence">
+    <h2>Developer licence</h2>
+    <img src="assets/fernando.jpg" width="480" height="599" alt="Fernando Goerl, smiling, in a shirt and tie">
+    <dl>
+      <div><dt>Name</dt><dd>Fernando Goerl</dd></div>
+      <div><dt>Class</dt><dd>Front-end web developer</dd></div>
+      <div><dt>Learning since</dt><dd>2007</dd></div>
+    </dl>
+    <p>I started in computer science, worked as a web developer along the way, then studied multimedia production to get better at design, animation and interactive media.</p>
+  </div>
+  <div class="sign">
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Frameworks</dt><dd>Angular, React, React Native, Node.js, jQuery</dd></div>
+      <div><dt>Web</dt><dd>JavaScript, TypeScript, HTML, CSS, Sass, Stylus, Bootstrap, Bulma</dd></div>
+      <div><dt>Also</dt><dd>Git, WordPress, Photoshop, agile teams, English</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="road" id="road">
+  <svg id="track" aria-hidden="true"><path class="kerb"/><path class="tar"/><path class="dash"/></svg>
+  <svg id="driver" viewBox="0 0 200 100" aria-hidden="true"><use href="assets/sprite.svg#main"/></svg>
+  <h2>Work and study</h2>
+  <ol>
+    <li>
+      <time>2018 to 2019</time>
+      <h3>Front-end developer, RCA Digital</h3>
+      <p>Software development company. I worked mostly on Angular single-page apps, styled with Sass and Bootstrap.</p>
+    </li>
+    <li class="study">
+      <time>2018</time>
+      <h3>React nanodegree, Udacity</h3>
+      <p><a href="https://confirm.udacity.com/S26GKUJ">See the certificate</a></p>
+    </li>
+    <li>
+      <time>2017 to 2018</time>
+      <h3>Front-end developer, Numo Company</h3>
+      <p>Startup making mobile apps and websites. Every project was built with Angular or React, with an agile team.</p>
+    </li>
+    <li class="study">
+      <time>2017 to 2018</time>
+      <h3>Front-end career certificates, Alura</h3>
+      <p><a href="https://cursos.alura.com.br/career/certificate/486813c5-aa3d-4586-b89f-71350d7b8027">See the certificate</a></p>
+    </li>
+    <li class="study">
+      <time>2014 to 2016</time>
+      <h3>Multimedia production, Faculdade Senac</h3>
+      <p>College degree in websites, mobile apps, animation and interactive media.</p>
+    </li>
+    <li>
+      <time>2013 to 2016</time>
+      <h3>Web developer, Sortimentos</h3>
+      <p>News group covering technology, entertainment and fashion. I built its sites with HTML, CSS, JavaScript and jQuery.</p>
+    </li>
+    <li class="study">
+      <time>2010</time>
+      <h3>Adobe web designer certificate, Alfamídia</h3>
+    </li>
+    <li class="study">
+      <time>2007 to 2012</time>
+      <h3>Computer science, Unisinos</h3>
+      <p>Where I started.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="lot" id="projects">
+  <h2>Projects</h2>
+  <p class="intro">Everything parked here runs in your browser.</p>
+  <ul class="bays">
+    <li class="wide">
+      <a href="games/stuck-car/">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="assets/sprite.svg#mini"/></svg>
+        <h3>Stuck Car</h3>
+        <p>A parking lot puzzle for kids, with 1,000 levels. Tap the cars to drive them out in the right order, so the red one can leave last.</p>
+        <span class="go">Play</span>
+      </a>
+      <details>
+        <summary>Put it on an iPad</summary>
+        <p>Open the game in Safari on the iPad, tap Share, then Add to Home Screen. It gets its own icon, opens full screen, and works without internet after the first time.</p>
+      </details>
+    </li>
+    <!-- COLLEGE GAMES -->
+    <li>
+      <a href="https://fernandogoerl.github.io/myreads-app/">
+        <svg viewBox="0 0 200 100" aria-hidden="true"><use href="assets/sprite.svg#pickup"/></svg>
+        <h3>My Reads</h3>
+        <p>A bookshelf app I made for the Udacity React nanodegree. Sort books into reading, want to read and read.</p>
+        <span class="go">Open</span>
+      </a>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Get in touch</h2>
+  <ul>
+    <li><a href="mailto:fernandogoerl@gmail.com"><span>Email</span> fernandogoerl@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/fernandogoerl/"><span>LinkedIn</span> in/fernandogoerl</a></li>
+    <li><a href="https://github.com/fernandogoerl"><span>GitHub</span> fernandogoerl</a></li>
+  </ul>
+  <button id="print" type="button">Print my resume</button>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
