@@ -115,6 +115,8 @@ button:hover{background:#fff;color:var(--deep)}
 .grid h2{font-size:25px;margin:14px 0 6px}
 .grid a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .grid p{max-width:36em}
+.grid .play{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;margin-top:12px;background:var(--hot);color:#1d1310;border-radius:4px;font-weight:600}
+.grid .play:hover{background:#ff9479}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
 @media(max-width:900px){.skills dl{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:minmax(0,1fr) minmax(0,200px)}}

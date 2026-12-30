@@ -1,7 +1,7 @@
 {
-  "id": "/games/stuck-car/",
-  "name": "Stuck Car",
-  "short_name": "Stuck Car",
+  "id": "/games/last-car-out/",
+  "name": "Last Car Out",
+  "short_name": "Last Car Out",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

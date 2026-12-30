@@ -89,4 +89,5 @@ h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
   #win{place-items:center}
   .card{padding:12px 30px 20px}#bNext{height:68px;margin-top:8px}
 }
+@media (min-aspect-ratio:4/5){h1{font-size:clamp(44px,13vmin,120px);white-space:nowrap}h1 br{display:none}}
 @media (prefers-reduced-motion:reduce){.sway,.lid,.zz,#bPlay,#bNext,.ready .ring,.ready .bob{animation:none}.zz{opacity:1}.ready .ring{opacity:.8}}
