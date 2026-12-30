@@ -32,11 +32,19 @@
     <div>
       <h1>Fernando Goerl</h1>
       <p class="role">Senior software developer and team lead</p>
-      <p class="lead">I lead a development team at TinyEYE Therapy Services, an online therapy company in Canada. I work across the whole stack, mostly in Angular, Python and MySQL, and I look after the architecture and how we build with AI.</p>
       <p class="links"><a class="btn" href="mailto:fernandogoerl@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/fernandogoerl/">LinkedIn</a> <a href="https://github.com/fernandogoerl">GitHub</a></p>
     </div>
     <img src="assets/fernando.jpg" width="720" height="900" alt="Portrait of Fernando Goerl">
   </div>
+  <div class="talk">
+    <form id="ask" hidden>
+      <label for="q">Ask my resume</label>
+      <div class="field"><input id="q" type="text" autocomplete="off" enterkeyhint="go" maxlength="200" placeholder="What do you want to know?"><button>Ask</button></div>
+      <p class="try"><button type="button" data-q="What do you do with AI?">What do you do with AI?</button><button type="button" data-q="How long have you used Angular?">How long have you used Angular?</button><button type="button" data-q="Have you led a team?">Have you led a team?</button><button type="button" data-q="Where did you start?">Where did you start?</button><button type="button" data-q="Do you make games?">Do you make games?</button></p>
+    </form>
+    <p class="lead" id="answer" aria-live="polite" tabindex="-1">I lead a development team at <a href="#tinyeye" data-to="tinyeye">TinyEYE Therapy Services</a>, an online therapy company in Canada. I work across the whole stack, mostly in Angular, Python and MySQL, and I look after the architecture and how we build with AI.</p>
+  </div>
+  <svg id="lines" aria-hidden="true"></svg>
   <section class="career" aria-label="Career timeline">
     <ol>
       <li class="study r3" style="--a:0.00%;--w:30.00%"><a href="#study"><span>Computer science, Unisinos</span></a></li>
@@ -122,11 +130,12 @@
 
   <section class="skills" id="skills">
     <h2>Skills</h2>
+    <p class="hint">Pick one to see where I used it.</p>
     <dl>
-      <div><dt>Front end</dt><dd>Angular, TypeScript, JavaScript, React, Next.js, HTML, CSS, Sass</dd></div>
-      <div><dt>Back end and cloud</dt><dd>Python, Flask, MySQL, Amazon Web Services</dd></div>
-      <div><dt>AI</dt><dd>AI-powered development and architecture, and vibe code cleanup</dd></div>
-      <div><dt>Team and product</dt><dd>Architecture, code review, mentoring, Scrum, user experience, web design</dd></div>
+      <div><dt>Front end</dt><dd><button type="button" data-q="How long have you used Angular?">Angular</button> <button type="button" data-q="Where have you used TypeScript?">TypeScript</button> <button type="button" data-q="Where have you used JavaScript?">JavaScript</button> <button type="button" data-q="Do you know React?">React</button> <button type="button" data-q="Do you know Next.js?">Next.js</button> <button type="button" data-q="Where have you used HTML?">HTML</button> <button type="button" data-q="Where have you used CSS?">CSS</button> <button type="button" data-q="Where have you used Sass?">Sass</button></dd></div>
+      <div><dt>Back end and cloud</dt><dd><button type="button" data-q="Where do you use Python?">Python</button> <button type="button" data-q="Where do you use Flask?">Flask</button> <button type="button" data-q="Where do you use MySQL?">MySQL</button> <button type="button" data-q="Where do you use AWS?">Amazon Web Services</button></dd></div>
+      <div><dt>AI</dt><dd><button type="button" data-q="What do you do with AI?">AI-powered development</button> <button type="button" data-q="What do you do with AI?">AI architecture</button> <button type="button" data-q="What is vibe code cleanup?">Vibe code cleanup</button></dd></div>
+      <div><dt>Team and product</dt><dd><button type="button" data-q="Do you own the architecture?">Architecture</button> <button type="button" data-q="Do you do code reviews?">Code review</button> <button type="button" data-q="Do you mentor people?">Mentoring</button> <button type="button" data-q="Do you work with Scrum?">Scrum</button> <button type="button" data-q="Have you done UX or design?">User experience</button> <button type="button" data-q="Have you done web design?">Web design</button></dd></div>
     </dl>
   </section>
 
@@ -174,6 +183,8 @@
     <li><span>GitHub</span> <a href="https://github.com/fernandogoerl">github.com/fernandogoerl</a></li>
   </ul>
   <button type="button" onclick="print()">Print my resume</button>
+  <p class="how">Ask my resume is a small script that runs in your browser and only uses what's on this page. It isn't a chatbot, and nothing you type is sent anywhere.</p>
 </footer>
+<script src="assets/ask.js"></script>
 </body>
 </html>
