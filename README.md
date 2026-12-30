@@ -21,4 +21,4 @@ When a fact changes, also update the matching answer in `assets/ask.js`. Links l
 
 1. Put it in its own folder, for example `games/my-game/`, with an `index.html`.
 2. Add a picture to `games/thumbs/` and copy one of the `<li>` blocks in `games/index.html`.
-3. To make it a home screen app, copy `manifest.webmanifest`, `sw.js` and the icon tags from `games/stuck-car/`.
+3. To make it a home screen app, copy `manifest.webmanifest`, `sw.js` and the icon tags from `games/last-car-out/`.

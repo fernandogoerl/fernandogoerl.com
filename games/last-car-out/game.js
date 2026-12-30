@@ -9,7 +9,7 @@
 
   // ---------- Progress ----------
   // Kept in this browser, and in the artifact's own storage when there is one. Merging keeps the best stars.
-  const KEY = 'stuck-car';
+  const KEY = 'stuck-car'; // the game's first name, kept so saved stars still load
   let save = { stars: {}, era: 0, open: false, sound: true }, cloud = null;
   const merge = o => {
     if (!o || typeof o !== 'object' || (o.era | 0) < save.era) return;
