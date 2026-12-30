@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Champions</title>
+<meta name="description" content="A platform game about a pancake fighting bacon, made in college.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Food Champions">
+<link rel="apple-touch-icon" href="icon-256.png">
+<link rel="icon" href="icon-114.png">
+<style>
+  * { margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; color: #fff; overflow: hidden; touch-action: none; }
+  canvas { touch-action: none; }
+</style>
+</head>
+<body>
+<div id="c2canvasdiv"><canvas id="c2canvas" width="1280" height="720"></canvas></div>
+<script src="../lib/jquery-2.1.1.min.js"></script>
+<script src="c2runtime.js"></script>
+<script>
+  // Made with Construct 2. The game starts itself on the canvas above.
+  jQuery(function () { cr_createRuntime('c2canvas'); });
+  jQuery(window).on('resize', function () { cr_sizeCanvas(jQuery(window).width(), jQuery(window).height()); });
+  document.addEventListener('visibilitychange', function () { cr_setSuspended(document.hidden); });
+  if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); });
+</script>
+</body>
+</html>

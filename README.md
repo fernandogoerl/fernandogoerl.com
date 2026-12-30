@@ -2,15 +2,20 @@
 
 My resume and the place where I put my projects. Plain HTML, CSS and JavaScript with no build step: the repository root is the web root.
 
-- `index.html`: all the text on the site
-- `assets/`: styles, the script that draws the road, fonts, images, and the cars in `sprite.svg`
-- `games/`: one folder per game, each one stands on its own
-- `.htaccess`: https, no www, caching (Apache or LiteSpeed)
+- `index.html`: the resume, including the print version
+- `games/`: a side page that lists the games, with one folder per game
+- `assets/`: styles, font and images
+- `service-worker.js`: clears files that the old version of this site saved in browsers
+- `.htaccess`: https, no www, old addresses, caching (Apache or LiteSpeed)
 
 Run it locally with `python3 -m http.server` and open http://localhost:8000.
 
-## Add a project
+## Update the resume
+
+Edit the text in `index.html`. Bars in the career timeline take `--a` (start) and `--w` (length) as a share of 2007 to 2027, so one year is 5%.
+
+## Add a game
 
 1. Put it in its own folder, for example `games/my-game/`, with an `index.html`.
-2. Copy one of the `<li>` blocks under Projects in `index.html` and change the link, text and car.
+2. Add a picture to `games/thumbs/` and copy one of the `<li>` blocks in `games/index.html`.
 3. To make it a home screen app, copy `manifest.webmanifest`, `sw.js` and the icon tags from `games/stuck-car/`.

@@ -1,135 +1,121 @@
-@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--gut:max(5vw,18px,env(safe-area-inset-left,0px),calc(50vw - 660px));--sun:#ffc42e;--sun2:#f2b10f;--tar:#383a44;--tar2:#2b2d36;--ink:#1c1d24;--blue:#0a49c4;--red:#ff3347;--paint:#fffdf5}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--deep:#0c4450;--mid:#1f6372;--pale:#e3eff0;--ink:#14262b;--soft:#4b6067;--line:#c9d9db;--hot:#ff7a59;--gut:max(5vw,18px,calc(50vw - 600px))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--sun);color:var(--ink);font:400 17px/1.55 Overpass,"Highway Gothic",Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
-a{color:inherit}
-h2{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
-h3{font-size:22px;line-height:1.2;font-weight:800}
-:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:6px}
-.skip{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;padding:12px 18px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1{font-size:clamp(42px,7.4vw,96px);line-height:1;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h3{font-size:21px;line-height:1.3;font-weight:700}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;color:var(--ink);padding:12px 18px}
 .skip:focus{top:12px}
-.hero,.about,.road,.lot,.contact{padding-inline:var(--gut)}
+.top,main>section,footer,.games main{padding-inline:var(--gut)}
 
-/* First screen: the name is painted on the road */
-.hero{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;overflow:clip}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:max(18px,env(safe-area-inset-top,0px)) 0;position:relative;z-index:2}
-nav a{display:flex;align-items:center;min-height:44px;padding:3px 16px 0;background:var(--blue);color:#fff;border-radius:8px;box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 4px #fff;font-weight:700;text-decoration:none}
-nav a:hover{background:#0b3a96}
-.street{position:relative;margin:clamp(70px,12vh,120px) calc(50% - 50vw) 0;padding:0 var(--gut);background:var(--tar);border-block:14px solid #fff4d2;box-shadow:0 12px 0 var(--sun2)}
-.street::after{content:"";position:absolute;inset:calc(50% - 4px) 0 auto;height:8px;background:repeating-linear-gradient(90deg,var(--paint) 0 60px,transparent 60px 104px)}
-h1{color:var(--paint);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;font-size:min(16.6vw,25svh,240px);line-height:1}
-h1 span{display:flex;align-items:center;height:1.3em}
-h1 span::first-line{line-height:1}
-.car{position:absolute;z-index:1;height:min(17vw,22svh,190px);border:0;padding:0;background:none}
-.car svg{display:block;height:100%}
-.c1{top:7%;left:0;width:auto;aspect-ratio:3;animation:pass 26s linear 3s infinite;transform:translateX(-110%)}
-@keyframes pass{0%{transform:translateX(-110%)}45%,100%{transform:translateX(calc(100vw + 20%))}}
-.c2{bottom:7%;right:var(--gut);aspect-ratio:2;cursor:pointer}
-.c2.beep{animation:beep .4s}
-@keyframes beep{25%{transform:translateX(-10px) rotate(-3deg)}60%{transform:translateX(8px) rotate(3deg)}}
-.lead{font-size:clamp(21px,2.6vw,32px);line-height:1.3;font-weight:700;max-width:25em;padding-block:clamp(40px,6vh,64px) 40px}
-.deco{position:absolute;width:var(--w);height:var(--w)}
-.d1{--w:clamp(110px,15vw,210px);right:4vw;top:-20px}
-.d2{--w:clamp(70px,9vw,130px);right:22vw;top:-26px}
-.d3{--w:clamp(80px,9vw,130px);right:7vw;bottom:14px}
+.top{background:var(--deep);color:#fff;padding-bottom:36px}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;padding-top:14px;margin-inline:-2px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:clamp(24px,5vw,72px);align-items:end;padding-block:clamp(36px,6vw,76px) clamp(36px,5vw,60px)}
+.intro img{width:100%;height:auto;display:block;border-radius:4px}
+.role{font-size:clamp(21px,2.4vw,29px);line-height:1.25;font-weight:600;margin-top:16px;color:#ffb8a4}
+.lead{font-size:18px;max-width:38em;margin-top:18px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:26px;font-weight:600}
+.links a{display:flex;align-items:center;min-height:46px}
+.links .btn{background:var(--hot);color:#1d1310;padding-inline:22px;border-radius:4px;text-decoration:none}
+.links .btn:hover{background:#ff9479}
 
-/* Licence card and skills sign */
-.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;padding-block:clamp(24px,4vw,56px) clamp(56px,8vw,110px)}
-.licence{background:#fff;border-radius:22px;box-shadow:0 10px 0 var(--sun2);padding:0 26px 26px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px 26px;align-content:start;overflow:hidden}
-.licence h2{grid-column:1/-1;margin-inline:-26px;padding:16px 26px 12px;background:var(--red);color:var(--ink);font-size:24px;letter-spacing:0}
-.licence img{width:100%;height:auto;border-radius:10px;display:block}
-.licence dl{display:grid;gap:12px;align-content:center}
-dt{font-size:14px;font-weight:600}
-.licence dt{color:#5c5e6b}
-.licence dd{font-size:21px;font-weight:800;line-height:1.2}
-.licence p{grid-column:1/-1}
-.sign{background:var(--blue);color:#fff;border-radius:22px;padding:34px 32px;box-shadow:inset 0 0 0 7px var(--blue),inset 0 0 0 12px #fff,0 10px 0 var(--sun2);display:flex;flex-direction:column;gap:22px}
-.sign h2{font-size:40px}
-.sign dl{display:grid;gap:20px}
-.sign dt{font-size:16px}
-.sign dd{font-size:21px;font-weight:700;line-height:1.35}
+/* Career timeline: --a is where a bar starts and --w how long it is, on a 2007 to 2027 scale */
+.career ol{position:relative;height:150px;background:repeating-linear-gradient(90deg,#ffffff24 0 1px,transparent 1px 15%)}
+.career li{position:absolute;left:var(--a);width:var(--w);height:44px;padding-right:3px}
+.r1{top:0}.r2{top:50px}.r3{top:100px}
+.career a{display:flex;align-items:center;height:100%;padding:0 10px;background:#cfe3e5;color:var(--ink);border-radius:3px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap}
+.career a:hover{background:#fff}
+.career .now a{background:var(--hot);color:#1d1310}
+.career .study a{background:var(--mid);color:#fff}
+.career .study a:hover{background:#2d7787}
+.career .out span{margin-left:calc(100% + 18px);color:#fff}
+.years{position:relative;height:22px;font-size:14px;margin-top:8px;color:#cfe3e5}
+.years span{position:absolute;left:var(--a)}
 
-/* The road. Its curve is drawn by site.js from where the stops land. */
-.road{position:relative;padding-block:0 170px}
-.road h2{position:relative}
-#track{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-#track path{fill:none;stroke-linecap:round}
-.kerb{stroke:#fff4d2}.tar{stroke:var(--tar)}.dash{stroke:var(--paint);stroke-dasharray:26 24;stroke-width:5}
-#driver{position:absolute;left:0;top:0;width:var(--cw,130px);height:calc(var(--cw,130px)/2);margin:calc(var(--cw,130px)/-4) 0 0 calc(var(--cw,130px)/-2);will-change:transform;z-index:1}
-.road ol{position:relative;margin:60px 0 0;display:grid;gap:clamp(150px,12vw,170px)}
-.road li{width:40%}
-.road li:nth-child(even){margin-left:auto}
-time{display:block;font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.03em;margin-bottom:12px}
-.study time{font-size:clamp(30px,3.4vw,46px)}
-.road li p{margin-top:8px;max-width:34em}
+main>section{padding-block:clamp(44px,6vw,80px)}
+.jobs article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 32px;padding-block:28px;border-top:1px solid var(--line);scroll-margin-top:0}
+.jobs h2{margin-bottom:32px}
+.jobs article:last-child{padding-bottom:0}
+.when{font-weight:600;line-height:1.75}
+.co{color:var(--soft)}
+.co+p,.co+ul{margin-top:10px;max-width:42em}
+.jobs li{padding-left:20px;position:relative;margin-top:7px}
+.jobs li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--hot)}
+#tinyeye h3{font-size:26px}
+.skills{background:var(--pale)}
+.skills dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:30px}
+dt{font-weight:700;margin-bottom:6px;font-size:19px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin-top:30px}
+.cols li{margin-top:12px}
+.cols b{display:block;font-weight:600}
+.cols li,.side p{color:var(--soft)}
+.cols b{color:var(--ink)}
+main>.side{padding-top:0}
+.side p{border-top:1px solid var(--line);padding-top:28px}
+.side a{color:var(--ink);font-weight:600}
 
-/* Parking lot */
-.lot{position:relative;background:var(--tar);color:var(--paint);padding-block:clamp(56px,7vw,100px);border-top:14px solid #fff4d2}
-.intro{font-size:20px;margin-top:8px}
-.lot :focus-visible,.contact :focus-visible{outline-color:var(--sun)}
-.bays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:8px solid var(--paint);border-right:8px solid var(--paint)}
-.bays li{border-left:8px solid var(--paint);padding:30px 24px 24px;display:flex;flex-direction:column}
-.bays li:nth-child(n+4){border-top:8px solid var(--paint)}
-.bays .wide{grid-column:span 2}
-.bays a{text-decoration:none;display:flex;flex-direction:column;gap:12px;flex:1;align-items:start}
-.bays svg{height:104px;transition:transform .35s cubic-bezier(.4,0,.2,1)}
-.bays .wide svg{height:230px}
-.bays a:hover svg{transform:translateX(16px)}
-.bays h3{font-size:30px;font-weight:900}
-.bays .wide h3{font-size:clamp(40px,5vw,64px);line-height:1}
-.bays p{max-width:32em}
-.go{margin-top:auto;display:inline-flex;align-items:center;min-height:48px;padding:4px 26px 0;border-radius:10px;background:var(--sun);color:var(--ink);font-weight:800;font-size:19px}
-.bays a:hover .go{background:#fff}
-details{margin-top:14px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+footer{background:var(--deep);color:#fff;padding-block:clamp(44px,6vw,72px)}
+footer ul{margin:22px 0 26px}
+footer li{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;min-height:44px;font-size:19px}
+footer span{width:5em;color:#cfe3e5}
+footer li a{overflow-wrap:anywhere}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border:1px solid #fff;border-radius:4px;background:none;color:#fff;cursor:pointer}
+button:hover{background:#fff;color:var(--deep)}
 
-/* Contact */
-.contact{background:var(--blue);color:#fff;padding-block:clamp(56px,7vw,100px)}
-.contact ul{margin:30px 0 36px;border-top:3px solid #fff}
-.contact li a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;padding:18px 0 14px;border-bottom:3px solid #fff;font-size:clamp(20px,3.6vw,40px);line-height:1.2;font-weight:800;text-decoration:none;overflow-wrap:anywhere}
-.contact li a:hover{background:#0b3a96}
-.contact li span{font-size:18px;font-weight:600;width:6em}
-#print{font:inherit;font-weight:800;min-height:48px;padding:4px 22px 0;border:0;border-radius:10px;background:#fff;color:var(--blue);cursor:pointer}
+/* Games page */
+.games h1{font-size:clamp(40px,6vw,68px);margin-top:28px}
+.games main{padding-block:44px 72px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.grid img{width:100%;height:auto;display:block;border-radius:4px}
+.grid a{text-decoration:none}
+.grid h2{font-size:25px;margin:14px 0 6px}
+.grid a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.grid p{max-width:36em}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
-@media(max-width:900px){
-  .hero{min-height:0}.street{margin-top:56px}
-  .about{grid-template-columns:minmax(0,1fr)}
-  .bays{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bays li:nth-child(n+2){border-top:8px solid var(--paint)}
-  .bays li:last-child:nth-child(even){grid-column:1/-1}
+@media(max-width:900px){.skills dl{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:minmax(0,1fr) minmax(0,200px)}}
+/* Narrow screens: one row per bar, with the name above it */
+@media(max-width:820px){
+  .career ol{height:auto;display:grid;gap:9px;background:none}
+  .career li{position:static;width:auto;height:auto;padding:0}
+  .career a,.career .study a,.career .now a{display:block;height:auto;padding:0;background:none;color:#fff;white-space:normal;font-size:15px}
+  .career a::after{content:"";display:block;height:9px;margin:4px 0 0 var(--a);width:var(--w);min-width:5px;border-radius:2px;background:#cfe3e5}
+  .career .now a::after{background:var(--hot)}.career .study a::after{background:#5b95a1}
+  .career .out span{margin:0}
 }
-@media(max-width:700px){
-  nav{gap:6px}nav a{padding-inline:11px}
-  .d1{top:64px;right:-30px;--w:84px}.d2{top:62px;--w:56px}.d3{display:none}.street{margin-top:88px}
-  .c2{height:17vw}
-  .road ol{gap:76px}
-  .road li,.road li:nth-child(even){width:auto;margin-left:78px}
-  .road h2{margin-left:78px}
-  .bays{grid-template-columns:minmax(0,1fr)}
-  .bays .wide{grid-column:auto}
-  .licence{padding-inline:18px;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:18px}
-  .licence h2{margin-inline:-18px;padding-inline:18px}
+@media(max-width:620px){
+  nav{gap:0 15px;font-size:16px}
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .intro img{width:132px;grid-row:1}
+  .jobs article{grid-template-columns:minmax(0,1fr)}
+  .when{color:var(--soft)}
+  .skills dl,.cols,.grid{grid-template-columns:minmax(0,1fr)}
+  .years span:nth-child(even){display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c1,.c2.beep{animation:none}.bays svg{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* On paper it is a plain resume */
 @media print{
-  @page{margin:13mm 16mm}
-  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.4}
-  nav,.car,.deco,#track,#driver,.skip,.licence img,.licence h2,.licence dl,.lot .go,details,#print,.bays svg,.intro{display:none!important}
-  .hero,.about,.road,.lot,.contact{display:block;min-height:0;padding:0;margin:0 0 9pt;background:none;color:#000;border:0}
-  .street{margin:0;padding:0;background:none;border:0;box-shadow:none}.street::after{display:none}
-  h1{color:#000;font-size:28pt;text-transform:none}h1 span{display:inline;height:auto}
-  .lead{font-size:12pt;padding:4pt 0 0;max-width:none}
-  .licence,.sign{display:block;background:none;color:#000;box-shadow:none;padding:0;margin:0 0 14pt}
-  h2,.sign h2{font-size:15pt;border-bottom:1pt solid #000;padding-bottom:3pt;margin-bottom:7pt;letter-spacing:0;max-width:none!important}
-  h3,.bays h3,.bays .wide h3{font-size:11.5pt;line-height:1.3}
-  .sign dl{display:block}.sign dl div{display:flex;gap:10pt}.sign dt{width:80pt;font-size:10.5pt}.sign dd{font-size:10.5pt;font-weight:400}
-  .road ol{display:block;margin:0}.road li,.road li:nth-child(even){width:auto;margin:0 0 6pt;break-inside:avoid}
-  time,.study time{font-size:10.5pt;letter-spacing:0;font-weight:600;margin:0}.road li p{margin:0;max-width:none}
-  .bays{display:block;border:0;margin:0}.bays li,.bays li:nth-child(n){border:0;padding:0;margin:0 0 7pt;break-inside:avoid}.bays a{display:block}.bays p{max-width:none}
-  body{display:flex;flex-direction:column}main{order:2}.contact{order:1;break-inside:avoid}.contact h2{display:none}.contact ul{border:0;margin:0}.contact li a{font-size:10.5pt;padding:0;border:0;font-weight:400}.contact li span{font-size:10.5pt}
+  @page{margin:14mm 16mm}
+  body{font-size:10pt;line-height:1.4;color:#000;display:flex;flex-direction:column}
+  nav,.skip,.career,.intro img,.links,.side,button,footer h2{display:none!important}
+  .top,main>section,footer,.skills{background:none;color:#000;padding:0;margin:0 0 11pt}
+  .top{order:0;margin-bottom:6pt}footer{order:1}main{order:2}
+  .intro{display:block;padding:0}
+  h1{font-size:25pt;letter-spacing:-.02em}.role{font-size:13pt;color:#000;margin-top:3pt}.lead{font-size:10pt;margin-top:4pt;max-width:none}
+  footer ul{margin:0;display:flex;gap:16pt}footer li{font-size:10pt;min-height:0;display:block}footer span{display:none}footer a{text-decoration:none}
+  h2{font-size:14pt;margin-bottom:0!important}h3,#tinyeye h3{font-size:11pt}
+  .jobs article{grid-template-columns:105pt 1fr;gap:0 12pt;padding-block:6pt;break-inside:avoid;border-color:#bbb}
+  .co,.cols li{color:#333}.co+p,.co+ul{margin-top:2pt;max-width:none}.jobs li{margin-top:1pt}
+  .jobs li::before{height:1pt;background:#000;print-color-adjust:exact}
+  .skills dl,.cols{margin-top:5pt;gap:10pt 14pt;break-inside:avoid}.skills dl{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:repeat(3,1fr)}
+  .edu,.skills{break-inside:avoid}dt{font-size:10.5pt;margin-bottom:1pt}.cols li{margin-top:3pt}
 }
