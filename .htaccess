@@ -1,0 +1,20 @@
+AddType application/manifest+json .webmanifest
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.fernandogoerl\.com$ [NC]
+RewriteRule ^ https://fernandogoerl.com%{REQUEST_URI} [L,R=301]
+RewriteRule ^games/matemax-mobile(/.*)?$ /games/matemax/ [L,R=301]
+RewriteRule ^games/tesouro_perdido[-_]mobile(/.*)?$ /games/tesouro_perdido/ [L,R=301]
+RewriteRule (^|/)\.git - [F]
+RewriteRule ^README\.md$ - [F]
+
+<IfModule mod_headers.c>
+<FilesMatch "(\.html|(sw|service-worker)\.js)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

@@ -1,0 +1,15 @@
+{
+  "id": "/games/stuck-car/",
+  "name": "Stuck Car",
+  "short_name": "Stuck Car",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#8fd06a",
+  "theme_color": "#8fd06a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
