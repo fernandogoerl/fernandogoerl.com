@@ -1,5 +1,5 @@
 @font-face{font-family:"Baloo 2";src:url(fonts/baloo-2.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{color-scheme:light;--g:#8fd06a;--ink:#2f3a56;--red:#ff3347;--yel:#ffcb2e;--go:#22b573}
+:root{color-scheme:light;--g:#a6cf8c;--ink:#2f3a56;--red:#ff3347;--yel:#ffcb2e;--go:#22b573}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -80,6 +80,8 @@ h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
 .car{cursor:pointer}
 .car.away{pointer-events:none}
 .car:focus{outline:none}
+/* on a car facing up, the smile is turned so it still looks like a smile */
+.smile{transform-box:fill-box;transform-origin:50% 50%}.d3 .smile{transform:scaleX(-1)}
 .pop{animation:pop .4s cubic-bezier(.2,1.6,.4,1) backwards}
 @keyframes pop{from{transform:scale(0)}}
 .lid{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s infinite}
