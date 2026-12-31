@@ -32,3 +32,7 @@ Raise the number in `site.css?v=3`, `dots.js?v=4` and `ask.js?v=3` in both HTML 
 1. Put it in its own folder, for example `games/my-game/`, with an `index.html`.
 2. Add a picture to `games/thumbs/` and copy one of the `<li>` blocks in `games/index.html`.
 3. To make it a home screen app, copy `manifest.webmanifest`, `sw.js` and the icon tags from `games/last-car-out/`.
+
+## Update Last Car Out
+
+Copy the new game files into `games/last-car-out/`, but keep the font and home screen tags in `index.html`, the first line of `style.css`, and `sw.js`, the manifest, icons and `fonts/`. Then raise the number in `last-car-out-2` in `sw.js`. Devices that saved the game show the new version the second time it's opened.

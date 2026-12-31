@@ -1,7 +1,7 @@
 // Keeps the whole game on the device so it opens without internet.
 // Files are served from the saved copy and refreshed in the background,
 // so a new version shows up the second time the game is opened.
-const CACHE = 'last-car-out-1';
+const CACHE = 'last-car-out-2';
 const FILES = ['./', 'style.css', 'rules.js', 'levels.js', 'art.js', 'game.js', 'fonts/baloo-2.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
