@@ -12,53 +12,42 @@
 <meta property="og:url" content="https://fernandogoerl.com/">
 <meta property="og:image" content="https://fernandogoerl.com/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c4450">
+<meta name="theme-color" content="#ff5a36">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body>
 <a class="skip" href="#experience">Skip to experience</a>
 <header class="top">
   <nav aria-label="Main">
     <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
-    <a href="games/">Games</a>
     <a href="#contact">Contact</a>
   </nav>
-  <div class="intro">
-    <div>
-      <h1>Fernando Goerl</h1>
+  <h1>Fernando Goerl</h1>
+  <div class="hero">
+    <div class="stage"><canvas role="img" aria-label="Portrait of Fernando Goerl made of dots"></canvas></div>
+    <div class="text">
       <p class="role">Senior software developer and team lead</p>
+      <p class="lead" id="answer" aria-live="polite" tabindex="-1">I lead a development team at <a href="#tinyeye">TinyEYE Therapy Services</a>, an online therapy company in Canada. I work across the whole stack, mostly in Angular, Python and MySQL, and I look after the architecture and how we build with AI.</p>
+      <div class="modes" role="group" aria-label="Rearrange the dots">
+        <button type="button" aria-pressed="true">Me</button>
+        <button type="button" aria-pressed="false">Career</button>
+        <button type="button" aria-pressed="false">Skills</button>
+        <button type="button" aria-pressed="false">Projects</button>
+      </div>
+      <form id="ask" hidden>
+        <label for="q">Ask my resume</label>
+        <div class="field"><input id="q" type="text" autocomplete="off" enterkeyhint="go" maxlength="200" placeholder="What do you want to know?"><button>Ask</button></div>
+        <p class="try"><button type="button" data-q="What do you do with AI?">What do you do with AI?</button><button type="button" data-q="How long have you used Angular?">How long have you used Angular?</button><button type="button" data-q="What have you built?">What have you built?</button><button type="button" data-q="Have you led a team?">Have you led a team?</button><button type="button" data-q="Where did you start?">Where did you start?</button></p>
+      </form>
       <p class="links"><a class="btn" href="mailto:fernandogoerl@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/fernandogoerl/">LinkedIn</a> <a href="https://github.com/fernandogoerl">GitHub</a></p>
     </div>
-    <img src="assets/fernando.jpg" width="720" height="900" alt="Portrait of Fernando Goerl">
   </div>
-  <div class="talk">
-    <form id="ask" hidden>
-      <label for="q">Ask my resume</label>
-      <div class="field"><input id="q" type="text" autocomplete="off" enterkeyhint="go" maxlength="200" placeholder="What do you want to know?"><button>Ask</button></div>
-      <p class="try"><button type="button" data-q="What do you do with AI?">What do you do with AI?</button><button type="button" data-q="How long have you used Angular?">How long have you used Angular?</button><button type="button" data-q="Have you led a team?">Have you led a team?</button><button type="button" data-q="Where did you start?">Where did you start?</button><button type="button" data-q="Do you make games?">Do you make games?</button></p>
-    </form>
-    <p class="lead" id="answer" aria-live="polite" tabindex="-1">I lead a development team at <a href="#tinyeye" data-to="tinyeye">TinyEYE Therapy Services</a>, an online therapy company in Canada. I work across the whole stack, mostly in Angular, Python and MySQL, and I look after the architecture and how we build with AI.</p>
-  </div>
-  <svg id="lines" aria-hidden="true"></svg>
-  <section class="career" aria-label="Career timeline">
-    <ol>
-      <li class="study r3" style="--a:0.00%;--w:30.00%"><a href="#study"><span>Computer science, Unisinos</span></a></li>
-      <li class="r1" style="--a:15.00%;--w:30.00%"><a href="#feiras"><span>Cia das Feiras</span></a></li>
-      <li class="r2" style="--a:15.00%;--w:15.00%"><a href="#expovest"><span>Expovest</span></a></li>
-      <li class="r2" style="--a:34.60%;--w:10.80%"><a href="#sortimentos"><span>Sortimentos</span></a></li>
-      <li class="study r3" style="--a:35.00%;--w:20.00%"><a href="#study"><span>Multimedia, Senac</span></a></li>
-      <li class="r1" style="--a:52.50%;--w:6.25%"><a href="#numo"><span>Numo</span></a></li>
-      <li class="out r2" style="--a:58.75%;--w:2.05%"><a href="#rca"><span>RCA Digital</span></a></li>
-      <li class="r1" style="--a:64.15%;--w:17.50%"><a href="#tinyeye-dev"><span>TinyEYE, developer</span></a></li>
-      <li class="now r1" style="--a:81.65%;--w:18.35%"><a href="#tinyeye"><span>TinyEYE, team lead</span></a></li>
-    </ol>
-    <p class="years" aria-hidden="true"><span style="--a:0%">2007</span><span style="--a:15%">2010</span><span style="--a:30%">2013</span><span style="--a:45%">2016</span><span style="--a:60%">2019</span><span style="--a:75%">2022</span><span style="--a:90%">2025</span></p>
-  </section>
 </header>
 
 <main>
@@ -128,6 +117,35 @@
     </article>
   </section>
 
+  <section class="projects" id="projects">
+    <h2>Projects</h2>
+    <!-- To add a project, copy this article. A second one shows up below the first. -->
+    <article class="project" id="nfc-lab">
+      <img src="assets/projects/nfc-lab.webp" width="1120" height="840" alt="NFC Lab counter stand, a blue base with a hexagon sign that people tap with their phone" loading="lazy">
+      <div>
+        <h3>NFC Lab</h3>
+        <p>Tags that open a page when you tap them with a phone. The person tapping needs no app, and the tag needs no battery. I built the website and the system behind the tags.</p>
+        <ul>
+          <li><b>Digital business card</b> A sticker on your phone case that shares your contact details.</li>
+          <li><b>Pet tag</b> Whoever finds your pet can message you and send you their location.</li>
+          <li><b>Fridge magnet and counter stand</b> They open a shop's menu, offers, reviews or contacts.</li>
+          <li><b>Hotel room tag</b> Wi-Fi, room service and house rules for guests.</li>
+        </ul>
+        <p><a class="btn" href="https://www.nfclab.com.br/">Visit nfclab.com.br</a> <small>In Portuguese</small></p>
+      </div>
+    </article>
+    <div id="games">
+      <h3>Games</h3>
+      <ul class="games-row">
+        <li><a href="games/last-car-out/"><img src="games/thumbs/last-car-out.jpg" width="800" height="450" alt="" loading="lazy"><b>Last Car Out</b></a> A parking lot puzzle for kids, with 1,000 levels.</li>
+        <li><a href="games/food-champions/"><img src="games/thumbs/food-champions.jpg" width="800" height="450" alt="" loading="lazy"><b>Food Champions</b></a> A pancake against an army of bacon. From college.</li>
+        <li><a href="games/matemax/"><img src="games/thumbs/matemax.jpg" width="800" height="450" alt="" loading="lazy"><b>Matemax</b></a> Run, jump and learn the times tables. From college, in Portuguese.</li>
+        <li><a href="games/tesouro_perdido/"><img src="games/thumbs/tesouro-perdido.jpg" width="800" height="450" alt="" loading="lazy"><b>O Tesouro Perdido</b></a> Follow the compass to the treasure. From college, in Portuguese.</li>
+      </ul>
+      <p><a class="all" href="games/">See all the games, and how to put Last Car Out on an iPad</a></p>
+    </div>
+  </section>
+
   <section class="skills" id="skills">
     <h2>Skills</h2>
     <p class="hint">Pick one to see where I used it.</p>
@@ -170,9 +188,6 @@
     </div>
   </section>
 
-  <section class="side">
-    <p>Outside work I make small games. A few of them, old and new, are on <a href="games/">their own page</a>.</p>
-  </section>
 </main>
 
 <footer id="contact">
@@ -185,6 +200,7 @@
   <button type="button" onclick="print()">Print my resume</button>
   <p class="how">Ask my resume is a small script that runs in your browser and only uses what's on this page. It isn't a chatbot, and nothing you type is sent anywhere.</p>
 </footer>
-<script src="assets/ask.js?v=2"></script>
+<script src="assets/dots.js?v=3"></script>
+<script src="assets/ask.js?v=3"></script>
 </body>
 </html>
