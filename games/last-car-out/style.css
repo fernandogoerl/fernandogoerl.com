@@ -25,10 +25,11 @@ button svg{fill:currentColor;display:block}
 
 #home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(7vh,calc(env(safe-area-inset-top,0px) + 20px)) 16px max(9vh,calc(env(safe-area-inset-bottom,0px) + 20px));pointer-events:none}
 #home>*{pointer-events:auto}
+#bPlay{margin-top:auto;margin-bottom:clamp(12px,3vh,28px)}
 h1{margin:0;font-size:clamp(58px,17vmin,120px);line-height:.95;font-weight:800;color:#fff;text-align:center;text-shadow:0 5px 0 #0000002e}
 #bPlay{display:flex;align-items:center;gap:10px;height:84px;padding:0 38px 0 30px;border-radius:42px;background:var(--red);color:#fff;font-size:34px;font-weight:800;box-shadow:0 7px 0 #b81b2e;animation:breathe 1.6s ease-in-out infinite}
 #bPlay svg{width:42px}
-#bPlay:active,#bNext:active{translate:0 5px}
+#bPlay:active,.go:active{translate:0 5px}
 @keyframes breathe{50%{transform:scale(1.05)}}
 
 #hud:has(~#win:not([hidden])) #bHint{visibility:hidden}
@@ -42,8 +43,22 @@ h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
 #stars .on{animation:star .5s cubic-bezier(.2,1.8,.4,1) backwards}
 #stars .on:nth-child(1){animation-delay:.25s}#stars .on:nth-child(2){animation-delay:.5s}#stars .on:nth-child(3){animation-delay:.75s}
 @keyframes star{from{transform:scale(0) rotate(-120deg)}}
-#bNext{margin:14px auto 0;width:150px;height:84px;border-radius:42px;background:var(--go);color:#fff;box-shadow:0 7px 0 #158552;display:grid;place-items:center;animation:breathe 1.2s 1.2s ease-in-out infinite}
-#bNext svg{width:52px}
+.go{margin:14px auto 0;width:150px;height:84px;border-radius:42px;background:var(--go);color:#fff;box-shadow:0 7px 0 #158552;display:grid;place-items:center;animation:breathe 1.2s 1.2s ease-in-out infinite}
+.go svg{width:52px}
+
+#tip{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:#1c233899}
+#tipCard{animation:none;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(480px,100%);max-height:100%;padding:18px 20px 24px}
+#tipCard.in{animation:up .4s cubic-bezier(.2,1.3,.4,1)}
+#demo{width:100%;height:min(34vh,250px);flex:0 1 auto;border-radius:22px;background:var(--g);pointer-events:none}
+#tipText{margin:0;font-size:clamp(19px,2.6vh,24px);line-height:1.25;text-wrap:balance}
+#dots{display:flex;gap:8px}#dots:empty{display:none}#dots i{width:11px;height:11px;border-radius:50%;background:#d8dde8}#dots .on{background:var(--red)}
+#tip .go{margin-top:2px;height:72px;flex:none}
+.langs{display:flex;gap:6px;padding:5px;border-radius:26px;background:#ffffff59}
+.langs button{min-height:44px;padding:0 18px;border-radius:22px;background:none;font-size:17px}
+.langs [aria-pressed=true]{background:#fff}
+#set .langs{background:#e9edf6}#set .langs button{background:none;color:inherit}#set .langs [aria-pressed=true]{background:#fff}
+#set #bHow{background:var(--yel);color:var(--ink)}
+.bar{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.up .bar{transform:rotate(-100deg) scaleX(.55)}
 
 #map{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column}
 #map header{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
@@ -84,10 +99,11 @@ h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
 
 @media (max-height:480px) and (orientation:landscape){
   #title{top:auto;bottom:var(--b);left:var(--s);transform:none;padding:0 14px;font-size:20px;gap:8px}
-  #home{flex-direction:row;align-items:end;padding-inline:max(24px,env(safe-area-inset-left,0px))}
-  h1{align-self:start;text-align:left}
+  #home{flex-direction:row-reverse;flex-wrap:wrap;align-content:space-between;align-items:center;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+  h1{width:100%;text-align:left}#bPlay{margin:0}
   #win{place-items:center}
-  .card{padding:12px 30px 20px}#bNext{height:68px;margin-top:8px}
+  #tipCard{display:grid;grid-template-columns:1fr 1fr;width:min(720px,100%);padding:16px;gap:8px 20px}#demo{grid-row:1/4;height:min(70vh,260px)}#tip .go{height:60px;width:120px}
+  .card{padding:12px 30px 20px}.go{height:68px;margin-top:8px}
 }
 @media (min-aspect-ratio:4/5){h1{font-size:clamp(44px,13vmin,120px);white-space:nowrap}h1 br{display:none}}
-@media (prefers-reduced-motion:reduce){.sway,.lid,.zz,#bPlay,#bNext,.ready .ring,.ready .bob{animation:none}.zz{opacity:1}.ready .ring{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.sway,.lid,.zz,#bPlay,.go,.ready .ring,.ready .bob{animation:none}.zz{opacity:1}.ready .ring{opacity:.8}}
