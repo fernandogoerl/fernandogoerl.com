@@ -70,7 +70,7 @@
         const n = k === jobs.length - 1 ? N - a : Math.round(N * j[4] / sum), x = j[3] / 20 * w, l = j[4] / 20 * w;
         const r = Math.sqrt(l * bar / n), cols = Math.max(1, Math.round(l / r)), rows = Math.ceil(n / cols), y = top + k * row + row - bar;
         const on = !lit.length || lit.includes(j[2]);
-        for (let i = 0; i < n; i++) { const p = mix(a + i); p.tx = x + (i % cols + .5) * l / cols; p.ty = y + ((i / cols | 0) + .5) * bar / rows; p.tr = r * (on ? .56 : .2); }
+        for (let i = 0; i < n; i++) { const p = mix(a + i); p.tx = x + (i % cols + .5) * l / cols; p.ty = y + ((i / cols | 0) + .5) * bar / rows; p.tr = r * (on ? .56 : .17); }
         a += n;
         const e = labels[0][k];
         e.classList.toggle('dim', !on); e.style.top = y - 23 + 'px';
@@ -99,26 +99,57 @@
     e.style.left = (s[3] - .23) * w + 'px'; e.style.width = .46 * w + 'px'; e.style.top = s[4] * h + R + 10 + 'px';
   });
 
+  // The dots are written straight into the canvas pixels, because drawing thousands of circles
+  // is slow on phones. A stamp is a ready-made dot: its pixel offsets and how solid each pixel is.
+  // There is one for each eighth of a pixel in size and each quarter of a pixel in position.
+  const rgb = color.match(/\d+/g).map(Number), stamps = new Map();
+  let image, bytes, pixels, blank, ratio = 1, last = 0;
+  const stamp = (k, fx, fy) => {
+    const r = k / 8, m = Math.ceil(r) + 1, out = [];
+    for (let y = -m; y <= m; y++) for (let x = -m; x <= m; x++) {
+      const v = Math.min(1, 3.14 * r * r, Math.max(0, r + .5 - Math.hypot(x + .5 - fx / 4, y + .5 - fy / 4)));
+      if (v > .02) out.push([x, y, Math.round(v * 255)]);
+    }
+    return out;
+  };
+  const put = (X, Y, r) => {
+    const x = X | 0, y = Y | 0, k = Math.max(1, Math.round(r * 8)), fx = (X - x) * 4 | 0, fy = (Y - y) * 4 | 0, key = k * 16 + fx * 4 + fy;
+    let s = stamps.get(key);
+    if (!s) stamps.set(key, s = stamp(k, fx, fy));
+    for (const [dx, dy, v] of s) {
+      const a = x + dx, b = y + dy;
+      if (a < 0 || b < 0 || a >= image.width || b >= image.height) continue;
+      const i = b * image.width + a;
+      if (bytes[i * 4 + 3] < v) bytes[i * 4 + 3] = v;
+    }
+  };
+
   const frame = () => {
     raf = 0;
-    const now = performance.now() - t0, near = Math.min(w * .13, 90);
+    const time = performance.now(), now = time - t0, near = Math.min(w * .13, 90);
+    // Motion goes by the clock in steps of 1/60 s, so a slow screen shows fewer frames but ends on time
+    const steps = last ? Math.min(12, Math.round((time - last) / 16.6)) : 1;
+    if (last && !steps) return run();
+    last = last && steps < 12 ? last + steps * 16.6 : time;
     let busy = false;
-    cx.clearRect(0, 0, w, h); cx.fillStyle = color; cx.beginPath();
+    pixels.fill(blank);
     for (const p of P) {
       if (still) { p.x = p.tx; p.y = p.ty; p.r = p.tr; }
       else if (now < p.d) busy = true;
       else {
-        let tx = p.tx, ty = p.ty;
-        const dx = p.x - px, dy = p.y - py, q = dx * dx + dy * dy;
-        if (q < near * near) { const d = Math.sqrt(q) || 1, f = (near - d) * .55; tx += dx / d * f; ty += dy / d * f; }
-        p.vx = (p.vx + (tx - p.x) * .035) * .8; p.vy = (p.vy + (ty - p.y) * .035) * .8;
-        p.x += p.vx; p.y += p.vy; p.r += (p.tr - p.r) * .08;
+        for (let i = 0; i < steps; i++) {
+          let tx = p.tx, ty = p.ty;
+          const dx = p.x - px, dy = p.y - py, q = dx * dx + dy * dy;
+          if (q < near * near) { const d = Math.sqrt(q) || 1, f = (near - d) * .55; tx += dx / d * f; ty += dy / d * f; }
+          p.vx = (p.vx + (tx - p.x) * .035) * .8; p.vy = (p.vy + (ty - p.y) * .035) * .8;
+          p.x += p.vx; p.y += p.vy; p.r += (p.tr - p.r) * .08;
+        }
         if (Math.abs(p.vx) + Math.abs(p.vy) > .02 || Math.abs(p.tr - p.r) > .02) busy = true;
       }
-      cx.moveTo(p.x + p.r, p.y); cx.arc(p.x, p.y, p.r, 0, 6.283);
+      put(p.x * ratio, p.y * ratio, p.r * ratio);
     }
-    cx.fill();
-    if (busy) run();
+    cx.putImageData(image, 0, 0);
+    if (busy) run(); else last = 0;
   };
   const run = () => { raf ||= requestAnimationFrame(frame); };
 
@@ -137,7 +168,9 @@
   new ResizeObserver(() => {
     const first = !w, k = Math.min(devicePixelRatio || 1, 2);
     w = stage.clientWidth; h = stage.clientHeight;
-    cv.width = w * k; cv.height = h * k; cx.setTransform(k, 0, 0, k, 0, 0);
+    cv.width = w * k; cv.height = h * k; ratio = k;
+    image = cx.createImageData(cv.width, cv.height); bytes = image.data; pixels = new Uint32Array(bytes.buffer);
+    bytes.set([...rgb.slice(0, 3), 0]); blank = pixels[0]; // the dot color, fully see-through
     aim();
     P.forEach((p, i) => {
       if (first) { p.x = rnd(i) * w; p.y = rnd(i + 9e3) * h; p.r = 1.2; p.vx = p.vy = 0; p.d = rnd(i) * 500; }
