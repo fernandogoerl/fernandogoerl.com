@@ -1,164 +1,158 @@
-@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{color-scheme:light;--deep:#0c4450;--mid:#1f6372;--pale:#e3eff0;--ink:#14262b;--soft:#4b6067;--line:#c9d9db;--hot:#ff7a59;--gut:max(5vw,18px,calc(50vw - 600px))}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--hot:#ff5a36;--ink:#2a0608;--pale:#ffece6;--soft:#6e3f38;--gut:max(20px,4vw,calc(50vw - 860px))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
-ul,ol{list-style:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--ink);font:450 17px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;width:100%;height:auto}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-h1{font-size:clamp(42px,7.4vw,96px);line-height:1;font-weight:800;letter-spacing:-.035em}
-h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
-h3{font-size:21px;line-height:1.3;font-weight:700}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.skip{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;color:var(--ink);padding:12px 18px}
+a:hover{text-decoration-thickness:3px}
+h1,h2{font-weight:850;font-stretch:88%;letter-spacing:-.045em}
+h1{font-size:min(14.2vw,266px);line-height:.86;margin:.12em 0 0 -.05em;white-space:nowrap}
+h2{font-size:clamp(46px,8vw,124px);line-height:.9;margin-left:-.04em}
+h3{font-size:23px;line-height:1.2;font-weight:750}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;padding:12px 18px}
 .skip:focus{top:12px}
 .top,main>section,footer,.games main{padding-inline:var(--gut)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;text-decoration:none;font-weight:700;background:var(--ink);color:#fff}
+.btn:hover{background:#000}
 
-.top{background:var(--deep);color:#fff;padding-bottom:36px}
-nav{display:flex;flex-wrap:wrap;gap:0 26px;padding-top:14px;margin-inline:-2px}
-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+.top{background:var(--hot);padding-top:14px}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,2vw,28px)}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:550}
 nav a:hover{text-decoration:underline}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:clamp(24px,5vw,72px);align-items:end;padding-block:clamp(24px,3vw,40px) 0}
-.intro img{width:100%;height:auto;display:block;border-radius:4px}
-.role{font-size:clamp(21px,2.4vw,29px);line-height:1.25;font-weight:600;margin-top:16px;color:#ffb8a4}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:26px;font-weight:600}
-.links a{display:flex;align-items:center;min-height:46px}
-.links .btn{background:var(--hot);color:#1d1310;padding-inline:22px;border-radius:4px;text-decoration:none}
-.links .btn:hover{background:#ff9479}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 4vw}
+.text{grid-area:1/1;display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3.4vw,60px) 0 34px}
+.role{font-size:clamp(22px,2.1vw,34px);line-height:1.12;font-weight:750}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:650}
+.links a:not(.btn){display:flex;align-items:center;min-height:46px}
 
-/* Ask my resume: the answer's words arrive one by one, and curves run from its links to the timeline */
-.top{position:relative;isolation:isolate}
-.talk{margin-top:clamp(24px,3vw,36px)}
-#ask{margin-bottom:20px;scroll-margin-top:16px}
-#ask label{display:block;font-size:21px;font-weight:700;margin-bottom:10px}
-.field{display:flex;background:#fff;border-radius:6px;padding:6px}
-.field:focus-within{outline:3px solid var(--hot);outline-offset:3px}
-#q{flex:1;font:inherit;font-size:19px;color:var(--ink);background:none;border:0;padding:0 14px;height:48px;outline:0}
+/* Ask my resume: the answer's words arrive one by one */
+#answer{min-height:7.75em;max-width:38em;outline:0}
+#answer a{font-weight:700}
+.t{animation:token .8s calc(var(--i)*28ms) both}
+@keyframes token{0%{opacity:0}1%,35%{opacity:1;background:var(--ink);color:var(--hot)}100%{background:transparent}}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes button{min-height:46px;padding:0 17px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:700}
+.modes button:hover{background:#ff8264}
+.modes [aria-pressed=true],.modes [aria-pressed=true]:hover{background:var(--ink);color:var(--hot)}
+#ask label{display:block;font-weight:750;margin-bottom:6px}
+.field{display:flex;background:#fff;border:2px solid var(--ink)}
+.field:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+#q{flex:1;font:inherit;font-size:18px;color:var(--ink);background:none;border:0;padding:0 14px;height:48px;outline:0}
 #q::placeholder{color:var(--soft);opacity:1}
-.field button{background:var(--hot);color:#1d1310;border:0;padding-inline:26px;min-height:48px}
-.field button:hover{background:#ff9479;color:#1d1310}
-.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.try button{min-height:44px;padding:0 14px;font-size:15px;font-weight:500;background:var(--mid);border:0}
-.try button:hover{background:#2d7787;color:#fff}
-#answer{font-size:clamp(18px,1.75vw,22px);line-height:1.5;max-width:46em;min-height:4.5em;margin:0;outline:0;scroll-margin-block:16px}
-#answer a{font-weight:600;color:#ffb8a4}
-.t{border-radius:3px;animation:token .9s calc(var(--i)*28ms) both}
-@keyframes token{0%{opacity:0}1%{opacity:1;background:var(--hot);color:#1d1310}35%{background:var(--mid);color:#fff}100%{background:transparent}}
-#lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-#lines path{fill:none;stroke:var(--hot);stroke-width:2;stroke-dasharray:1;opacity:.75}
-#lines.go path{animation:reach .7s .35s both ease-out}
-@keyframes reach{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.career{margin-top:clamp(28px,4vw,56px)}
+.field button{background:var(--ink);color:#fff;border:0;padding:0 22px;font-weight:700}
+.try{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:12%}
+.try button{flex:none;min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
 
-/* Career timeline: --a is where a bar starts and --w how long it is, on a 2007 to 2027 scale */
-.career ol{position:relative;height:150px;background:repeating-linear-gradient(90deg,#ffffff24 0 1px,transparent 1px 15%)}
-.career li{position:absolute;left:var(--a);width:var(--w);height:44px;padding-right:3px}
-.r1{top:0}.r2{top:50px}.r3{top:100px}
-.career a{display:flex;align-items:center;height:100%;padding:0 10px;background:#cfe3e5;color:var(--ink);border-radius:3px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap}
-.career a:hover{background:#fff}
-.career .now a{background:var(--hot);color:#1d1310}
-.career .study a{background:var(--mid);color:#fff}
-.career .study a:hover{background:#2d7787}
-.career .out span{margin-left:calc(100% + 18px);color:#fff}
-/* After a question, only the bars the answer came from stay bright */
-.career a,.career a::after{transition:background .3s}
-.career.asked a,.career.asked .now a{background:var(--mid);color:#fff}
-.career.asked .lit a{background:var(--hot);color:#1d1310}
-.career.asked .out.lit span{color:#fff}
-.years{position:relative;height:22px;font-size:14px;margin-top:8px;color:#cfe3e5}
-.years span{position:absolute;left:var(--a)}
+/* The dots are drawn by dots.js. Labels sit on top of the canvas. */
+.stage{grid-area:1/2;position:relative;min-height:480px;margin-top:-1vw}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.lab{position:absolute;font-weight:750;font-size:clamp(13px,1.1vw,17px);line-height:1.2;white-space:nowrap;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.lab:hover{text-decoration:underline}
+.lab.on{opacity:1;visibility:visible;transition:opacity .5s .6s,visibility 0s .6s}
+.lab.dim{font-weight:500}
+.lab small{font-size:max(13px,.9em);font-weight:500;margin-left:.3em}
+.mid{white-space:normal;text-align:center}.mid small{display:block;margin:0}
 
-main>section{padding-block:clamp(44px,6vw,80px)}
-.jobs article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 32px;padding-block:28px;border-top:1px solid var(--line);scroll-margin-top:0}
-.jobs h2{margin-bottom:32px}
+main>section{padding-block:clamp(48px,7vw,104px)}
+.jobs h2{margin-bottom:.35em}
+.jobs article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 32px;padding-block:26px;border-top:2px solid var(--ink)}
 .jobs article:last-child{padding-bottom:0}
-.when{font-weight:600;line-height:1.75}
+.when{font-weight:750}
 .co{color:var(--soft)}
-.co+p,.co+ul{margin-top:10px;max-width:42em}
-.jobs li{padding-left:20px;position:relative;margin-top:7px}
-.jobs li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--hot)}
-#tinyeye h3{font-size:26px}
-.skills{background:var(--pale)}
-.skills dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:30px}
-dt{font-weight:700;margin-bottom:10px;font-size:19px}
-.hint{color:var(--soft);margin-top:8px}
-dd{display:flex;flex-wrap:wrap;gap:6px}
-dd button{min-height:44px;padding:4px 12px;text-align:left;line-height:1.25;font-weight:500;border:0;background:#fff;color:var(--ink)}
-dd button:nth-child(3n+2){background:#c6dcdf}dd button:nth-child(3n){background:#ffd9ce}
-dd button:hover{background:var(--deep);color:#fff}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin-top:30px}
-.cols li{margin-top:12px}
-.cols b{display:block;font-weight:600}
-.cols li,.side p{color:var(--soft)}
-.cols b{color:var(--ink)}
-main>.side{padding-top:0}
-.side p{border-top:1px solid var(--line);padding-top:28px}
-.side a{color:var(--ink);font-weight:600}
+.co+p,.co+ul{margin-top:8px;max-width:44em}
+.jobs li{margin-top:6px;padding-left:18px;position:relative}
+.jobs li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+#tinyeye h3{font-size:28px}
 
-footer{background:var(--deep);color:#fff;padding-block:clamp(44px,6vw,72px)}
-footer ul{margin:22px 0 26px}
-footer li{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;min-height:44px;font-size:19px}
-footer span{width:5em;color:#cfe3e5}
+.projects{background:var(--ink);color:#ffe1d8}
+.projects h2,.projects h3{color:var(--hot)}
+.projects h3{font-size:clamp(30px,3.6vw,56px);line-height:1;font-weight:800;font-stretch:92%;letter-spacing:-.03em}
+.project{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 4vw;align-items:center;margin-top:clamp(28px,4vw,56px)}
+.project img{border-radius:50% 50% 0 0/38% 38% 0 0;aspect-ratio:1/1;object-fit:cover}
+.project h3+p{margin-top:16px;font-size:19px;max-width:34em}
+.project ul{margin:20px 0 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 28px}
+.project b,.games-row b{display:block;color:#fff;font-weight:700}
+.projects .btn{background:var(--hot);color:var(--ink)}.projects .btn:hover{background:#ff8264}
+.project small{font-size:15px;margin-left:12px}
+#games{margin-top:clamp(48px,6vw,88px)}
+.games-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin:24px 0}
+.games-row a{text-decoration:none}.games-row a:hover b{text-decoration:underline}
+.games-row b{font-size:20px;margin:12px 0 2px}
+.all{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+
+.skills{background:var(--hot)}
+.hint{margin-top:14px}
+.skills dl,.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:30px}
+dt{font-size:21px;font-weight:750;margin-bottom:10px}
+dd{display:flex;flex-wrap:wrap;gap:7px}
+dd button{min-height:44px;padding:4px 15px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:600;text-align:left;line-height:1.2}
+dd button:hover{background:var(--ink);color:var(--hot)}
+.cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols li{margin-top:12px;color:var(--soft)}
+.cols b{display:block;font-weight:650;color:var(--ink)}
+
+footer{background:var(--ink);color:#ffe1d8;padding-block:clamp(48px,6vw,90px)}
+footer h2{color:var(--hot)}
+footer ul{margin:24px 0 28px}
+footer li{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;min-height:44px;font-size:20px}
+footer span{width:5em}
 footer li a{overflow-wrap:anywhere}
-button{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border:1px solid #fff;border-radius:4px;background:none;color:#fff;cursor:pointer}
-button:hover{background:#fff;color:var(--deep)}
-
-.how{max-width:44em;margin-top:26px;font-size:15px;color:#cfe3e5}
+footer button{min-height:48px;padding:0 22px;border:2px solid;background:none;font-weight:650}
+footer button:hover{background:#ffe1d8;color:var(--ink)}
+.how{max-width:44em;margin-top:26px;font-size:15px}
 
 /* Games page */
-.games h1{font-size:clamp(40px,6vw,68px);margin-top:28px}
+.games .top{padding-bottom:clamp(24px,3vw,44px)}
+.games .lead{margin-top:22px;font-size:19px}
 .games main{padding-block:44px 72px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
-.grid img{width:100%;height:auto;display:block;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 32px}
 .grid a{text-decoration:none}
-.grid h2{font-size:25px;margin:14px 0 6px}
-.grid a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.grid h2{font-size:32px;line-height:1.1;letter-spacing:-.025em;margin:16px 0 6px}
+.grid a:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .grid p{max-width:36em}
-.grid .play{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;margin-top:12px;background:var(--hot);color:#1d1310;border-radius:4px;font-weight:600}
-.grid .play:hover{background:#ff9479}
+.grid .play{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;margin-top:12px;background:var(--ink);color:#fff;font-weight:700}
+.grid .play:hover{background:#000}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
-@media(max-width:900px){.skills dl{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:minmax(0,1fr) minmax(0,200px)}}
-/* Narrow screens: one row per bar, with the name above it */
-@media(max-width:820px){
-  .career ol{height:auto;display:grid;gap:9px;background:none}
-  .career li{position:static;width:auto;height:auto;padding:0}
-  .career a,.career .study a,.career .now a{display:block;height:auto;padding:0;background:none;color:#fff;white-space:normal;font-size:15px}
-  .career a::after{content:"";display:block;height:9px;margin:4px 0 0 var(--a);width:var(--w);min-width:5px;border-radius:2px;background:#cfe3e5}
-  .career .now a::after{background:var(--hot)}.career .study a::after{background:#5b95a1}
-  .career .out span{margin:0}
-  .career.asked a,.career.asked .lit a{background:none;color:#fff}
-  .career.asked a::after,.career.asked .now a::after,.career.asked .study a::after{background:var(--mid)}
-  .career.asked .lit a::after,.career.asked .study.lit a::after{background:var(--hot)}
-  .career.asked .lit a{color:#ffb8a4}
+@media(max-width:1000px){.skills dl,.games-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  nav{gap:0 11px;font-size:15px}
+  .top h1{font-size:21.6vw;white-space:normal;margin-top:.2em}
+  .games .top h1{font-size:21.6vw}
+  .hero{display:flex;flex-direction:column}
+  .stage{height:112vw;max-height:640px;min-height:0;margin-top:-3vw}
+  .text{padding-top:14px}
+  .modes{order:-1;gap:6px;margin-inline:-4px}.modes button{padding:0 13px;min-height:44px}
+  #answer{min-height:0}
+  .project,.cols{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:620px){
-  nav{gap:0 12px;font-size:15px}
-  .try{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.try button{flex:none}
-  .intro{grid-template-columns:minmax(0,1fr)}
-  .intro img{width:132px;grid-row:1}
-  .jobs article{grid-template-columns:minmax(0,1fr)}
-  .when{color:var(--soft)}
-  .skills dl,.cols,.grid{grid-template-columns:minmax(0,1fr)}
-  .years span:nth-child(even){display:none}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t,#lines.go path{animation:none}}
+@media(max-width:620px){.jobs article,.grid{grid-template-columns:minmax(0,1fr)}.games-row{gap:26px 16px}}
+@media(max-width:380px){.skills dl,.games-row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t{animation:none}.lab,.lab.on{transition:none}}
 
 @media print{
   @page{margin:14mm 16mm}
-  body{font-size:10pt;line-height:1.4;color:#000;display:flex;flex-direction:column}
-  #ask,#lines,.hint,.how,nav,.skip,.career,.intro img,.links,.side,footer button,footer h2{display:none!important}
-  .top,main>section,footer,.skills{background:none;color:#000;padding:0;margin:0 0 11pt}
-  .top{order:0;margin-bottom:6pt}footer{order:1}main{order:2}
-  .intro{display:block;padding:0}
-  h1{font-size:25pt;letter-spacing:-.02em}.role{font-size:13pt;color:#000;margin-top:3pt}#answer{font-size:10pt;margin-top:4pt;max-width:none;min-height:0}#answer a{color:#000;font-weight:400;text-decoration:none}.talk{margin:0}
-  dd{display:block}dd button{all:unset}dd button:not(:last-child)::after{content:","}
+  body{font-size:9.5pt;line-height:1.38;background:none;color:#000;display:flex;flex-direction:column}
+  #ask,.modes,.stage,.hint,.how,nav,.skip,.links,img,footer button,footer h2,.games-row,.all{display:none!important}
+  .top,main>section,main>.projects,footer{background:none;color:#000;padding:0;margin:0 0 9pt}
+  .top{order:0;margin-bottom:5pt}footer{order:1}main{order:2}
+  .hero,.text{display:block;padding:0}
+  .top h1{font-size:25pt;line-height:1;letter-spacing:-.03em;margin:0}.role{font-size:13pt;margin-top:3pt}
+  #answer{margin-top:4pt;max-width:none;min-height:0}#answer a{font-weight:450;text-decoration:none}
   footer ul{margin:0;display:flex;gap:16pt}footer li{font-size:10pt;min-height:0;display:block}footer span{display:none}footer a{text-decoration:none}
-  h2{font-size:14pt;margin-bottom:0!important}h3,#tinyeye h3{font-size:11pt}
-  .jobs article{grid-template-columns:105pt 1fr;gap:0 12pt;padding-block:6pt;break-inside:avoid;border-color:#bbb}
-  .co,.cols li{color:#333}.co+p,.co+ul{margin-top:2pt;max-width:none}.jobs li{margin-top:1pt}
-  .jobs li::before{height:1pt;background:#000;print-color-adjust:exact}
-  .skills dl,.cols{margin-top:5pt;gap:10pt 14pt;break-inside:avoid}.skills dl{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:repeat(3,1fr)}
+  h2,footer h2,.projects h2{font-size:14pt;letter-spacing:-.01em;margin:0!important;color:#000;break-after:avoid}h3,#tinyeye h3,.projects h3{font-size:11pt;line-height:1.25;letter-spacing:0;font-weight:700;color:#000}
+  .jobs article{grid-template-columns:105pt 1fr;gap:0 12pt;padding-block:5pt;break-inside:avoid;border-top:1px solid #bbb}
+  .co,.cols li{color:#333}.co+p,.co+ul{margin-top:2pt;max-width:none}.jobs li{margin-top:1pt;padding-left:9pt}
+  .jobs li::before{width:3pt;height:3pt;background:#000;print-color-adjust:exact}
+  .project{display:block;margin-top:4pt;break-inside:avoid}.project h3+p{font-size:9.5pt;margin-top:2pt;max-width:none}.project ul{margin:2pt 0;gap:3pt 14pt;grid-template-columns:repeat(4,1fr)}.project b,.cols b{color:#000}
+  .project .btn{all:unset;text-decoration:underline}.project small{display:none}
+  #games{margin-top:5pt}#games::after{content:"Last Car Out, Food Champions, Matemax and O Tesouro Perdido, at fernandogoerl.com/games"}
+  .skills dl,.cols{margin-top:4pt;gap:8pt 14pt}.skills dl{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:repeat(3,1fr)}
   .edu,.skills{break-inside:avoid}dt{font-size:10.5pt;margin-bottom:1pt}.cols li{margin-top:3pt}
+  dd{display:block}dd button{all:unset}dd button:not(:last-child)::after{content:","}
 }
