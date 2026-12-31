@@ -80,7 +80,7 @@ main>section{padding-block:clamp(48px,7vw,104px)}
 .projects .btn{background:var(--hot);color:var(--ink)}.projects .btn:hover{background:#ff8264}
 .project small{font-size:15px;margin-left:12px}
 #games{margin-top:clamp(48px,6vw,88px)}
-.games-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin:24px 0}
+.games-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px;margin:24px 0}
 .games-row a{text-decoration:none}.games-row a:hover b{text-decoration:underline}
 .games-row b{font-size:20px;margin:12px 0 2px}
 .all{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
@@ -119,7 +119,7 @@ footer button:hover{background:#ffe1d8;color:var(--ink)}
 .grid .play:hover{background:#000}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
-@media(max-width:1000px){.skills dl,.games-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.skills dl{grid-template-columns:repeat(2,minmax(0,1fr))}.games-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){
   nav{gap:0 11px;font-size:15px}
   .top h1{font-size:21.6vw;white-space:normal;margin-top:.2em}
@@ -131,7 +131,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   #answer{min-height:0}
   .project,.cols{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:620px){.jobs article,.grid{grid-template-columns:minmax(0,1fr)}.games-row{gap:26px 16px}}
+@media(max-width:620px){.jobs article,.grid{grid-template-columns:minmax(0,1fr)}.games-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
 @media(max-width:380px){.skills dl,.games-row{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t{animation:none}.lab,.lab.on{transition:none}}
 

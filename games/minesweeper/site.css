@@ -1,0 +1,14 @@
+/* Added for this site. The game's own styles are in static/. */
+@font-face{font-family:Bungee;src:url(fonts/bungee.woff2) format("woff2");font-display:swap}
+html{background:#282c34}
+/* --cell is set in site.js so the whole board fits. A board that still doesn't fit can be scrolled. */
+.App{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+.header,.game-header{box-sizing:border-box;max-width:100vw;position:sticky;left:0}
+article{align-items:flex-start}
+.game-header{align-self:flex-start;width:100vw;padding:0;margin-inline:max(0px,calc(50vw - 300px))}
+@media(min-width:600px){.game-header{width:600px}}
+.game-body{width:max-content;margin-inline:auto;padding-bottom:16px}
+.cell{flex:none;width:var(--cell,40px);height:var(--cell,40px);font-size:calc(var(--cell,40px)*.4)}
+.closed-cell,.open-cell{touch-action:manipulation;-webkit-touch-callout:none}
+.icon{width:80%;height:80%;pointer-events:none}
+.game-header>.row .btn{min-width:0;margin-inline:8px}
