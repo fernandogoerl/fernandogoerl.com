@@ -38,7 +38,7 @@
         if (this.gone.has(i)) return null;
         const g = el(`<g class="mv"><g class="pop" style="animation-delay:${(i % 12) * 35}ms"><g class="bob">
           ${main ? `<rect class="ring" x="${-c.w * 50}" y="${-c.h * 50}" width="${c.w * 100}" height="${c.h * 100}" rx="30" fill="none" stroke="#fff" stroke-width="10"/>` : ''}
-          ${Art.shadow(c.w, c.h)}<g transform="rotate(${c.d * 90})">${Art.car(c.size, col, v, main, keys.includes(i) ? colour(i) : null)}</g>
+          ${Art.shadow(c.w, c.h, c.d)}<g class="d${c.d}" transform="rotate(${c.d * 90})">${Art.car(c.size, col, v, main, keys.includes(i) ? colour(i) : null)}</g>
           ${main ? [0, .9, 1.8].map(s => `<path class="zz" style="animation-delay:${s}s" d="M24 -34h18l-18 20h18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('') : ''}
           <rect class="hit" x="${-c.w * 50}" y="${-c.h * 50}" width="${c.w * 100}" height="${c.h * 100}" rx="24" fill="transparent"/></g></g></g>`, this.layers.cars);
         g.setAttribute('class', 'car' + (main ? ' asleep' : '')); g.dataset.id = i;
