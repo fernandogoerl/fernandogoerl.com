@@ -72,5 +72,6 @@
       }
     }
   };
+  window.LOOK ||= 'lanes'; // the game's design, the others stay for comparison
   window.Looks = Looks; window.look = () => Looks[window.LOOK] || Looks.grass;
 })();
