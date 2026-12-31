@@ -20,7 +20,7 @@ When a fact changes, also update the matching answer in `assets/ask.js`. Links l
 
 ## Change the styles or scripts
 
-Raise the number in `site.css?v=3`, `dots.js?v=4` and `ask.js?v=3` in both HTML pages, so browsers don't keep an old copy.
+Raise the number in `site.css?v=4`, `dots.js?v=4` and `ask.js?v=4` in both HTML pages, so browsers don't keep an old copy.
 
 ## Add a project
 
@@ -32,6 +32,10 @@ Raise the number in `site.css?v=3`, `dots.js?v=4` and `ask.js?v=3` in both HTML 
 1. Put it in its own folder, for example `games/my-game/`, with an `index.html`.
 2. Add a picture to `games/thumbs/` and copy one of the `<li>` blocks in `games/index.html`.
 3. To make it a home screen app, copy `manifest.webmanifest`, `sw.js` and the icon tags from `games/last-car-out/`.
+
+## Update Minesweeper
+
+The source is in the `fernandogoerl/minesweeper` repository. `games/minesweeper/static/` is its build from the `gh-pages` branch, with two changes: in the script, `"/minesweeper/"` is `""`, and in the styles the Google Fonts import is gone. `site.css` and `site.js` hold what this site adds: the font, boards that fit the screen, and press and hold to put a flag.
 
 ## Update Last Car Out
 
