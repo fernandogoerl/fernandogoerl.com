@@ -17,7 +17,9 @@
       if (at(x - 1, y) !== '_' && at(x, y - 1) !== '_' && at(x - 1, y - 1) !== '_') marks += `M${x * 100 - 12} ${y * 100}h24M${x * 100} ${y * 100 - 12}v24`;
     }
     const p = (c, w, dy = 0) => `<path d="${d}" transform="translate(0 ${dy})" fill="${c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
-    return p('#00000026', 38, 10) + p(t.kerb, 38) + p(t.road, 18) + `<path d="${marks}" stroke="#ffffff55" stroke-width="5" stroke-linecap="round"/>` + things;
+    const name = window.LOOK, edge = name === 'street' ? p('#ffffff', 26) + p(t.road, 14) : name === 'plaza' ? p('#ffffff', 40) + p('#ffc928', 28) + p(t.road, 12)
+      : name === 'lanes' ? p('#ffffff', 18) + p(t.road, 6) : p('#00000026', 38, 10) + p(t.kerb, 38) + p(t.road, 18);
+    return look().under(L, t) + edge + `<path d="${marks}" stroke="#ffffff55" stroke-width="5" stroke-linecap="round"/>` + things + (look().over?.(L, t) || '');
   }
 
   window.Board = class {
@@ -62,6 +64,10 @@
       const pts = [[mid[0] - DX[d] * (reach + 4), mid[1] - DY[d] * (reach + 4)]], push = (x, y) => pts.push([x, y]);
       let x = mid[0] + DX[d] * reach, y = mid[1] + DY[d] * reach, way = d; push(x, y);
       if (!wide) for (const s of Rules.route(this.L, c, d).steps) { way = s.d; x += DX[way]; y += DY[way]; push(x, y); }
+      if (look().turn) { // roll out to the street, turn right and follow it
+        if (wide) { const r = Rules.route(this.L, c, d).steps.length; x += DX[d] * r; y += DY[d] * r; }
+        const back = look().turn - 1; x += DX[way] * back; y += DY[way] * back; push(x, y); way = (way + 1) % 4;
+      }
       push(x + DX[way] * 60, y + DY[way] * 60);
       const at = s => { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (s <= l || i === pts.length - 1) return [a[0] + (b[0] - a[0]) * s / l, a[1] + (b[1] - a[1]) * s / l]; s -= l; } };
       const turn0 = d * Math.PI / 2; let was = 0;
@@ -74,14 +80,14 @@
     // frames: [time 0..1, cells] pairs
     go(i, line, frames, ms) { return this.inner(i).animate(frames.map(([offset, s]) => { const p = line(s); return { offset, transform: `translate(${p.x}px,${p.y}px) rotate(${p.a}deg)` }; }), { duration: ms, fill: 'forwards' }); }
     // Drive car i toward d. far: how many cells take it off the screen. Returns what happened and how long it takes.
-    drive(i, d, far, on = {}) {
+    drive(i, d, far, on = {}, from = 0) {
       const { L, gone } = this, c = L.cars[i], g = this.cars[i], see = Rules.look(L, Rules.grid(L, gone), gone, c, d), line = this.line(c, d);
       const [cx, cy] = this.middle(c), tail = [cx - DX[d] * c.w * 50, cy - DY[d] * c.h * 50];
       if (see.free) {
         gone.add(i); g.classList.add('away'); g.removeAttribute('tabindex'); this.layers.cars.append(g); on.go?.(c);
         this.puff(...tail); setTimeout(() => this.live && this.puff(...tail, 3), 130);
-        const dist = Rules.route(L, c, d).steps.length + far + c.len, ms = 420 + dist * 42, frames = [[0, 0], [.1, -.09]], N = 44;
-        for (let k = 1; k <= N; k++) frames.push([.1 + .9 * k / N, -.09 + (dist + .09) * Math.pow(k / N, 1.9)]);
+        const dist = Rules.route(L, c, d).steps.length + far + c.len, ms = 420 + dist * 42, back = from ? from : -.09, frames = [[0, from], [.1, back]], N = 60;
+        for (let k = 1; k <= N; k++) frames.push([.1 + .9 * k / N, back + (dist - back) * Math.pow(k / N, 1.9)]);
         this.go(i, line, frames, ms).onfinish = () => g.remove();
         L.gates.forEach((k, j) => { if (k.by === i) setTimeout(() => { if (this.live) { this.gates[j].classList.add('up'); on.gate?.(); } }, 260); });
         return { free: true, ms };
@@ -91,15 +97,22 @@
       for (let k = 0; k <= N; k++) frames.push([there / ms * k / N, reach * k / N]);
       for (let k = 0; k <= N; k++) frames.push([(there + 90) / ms + (1 - (there + 90) / ms) * k / N, reach * .92 * (1 - k / N)]);
       this.go(i, line, frames, ms).onfinish = e => { e.target.cancel(); delete g.dataset.busy; };
-      setTimeout(() => {
-        if (!this.live) return;
-        const p = line(reach), a = (d * 90 + p.a) * Math.PI / 180; on.bump?.(see.hit);
+      setTimeout(() => this.live && this.knock(i, d, see, line(reach), on), there);
+      return { free: false, ms };
+    }
+    // The bang when car i runs into something
+    knock(i, d, see, p, on = {}) {
+        const { L, gone } = this, c = L.cars[i], [cx, cy] = this.middle(c), a = (d * 90 + p.a) * Math.PI / 180; on.bump?.(see.hit);
         this.puff(cx + p.x + Math.cos(a) * c.len * 46, cy + p.y + Math.sin(a) * c.len * 46, 4, '#ffcb2ecc');
         if (see.hit >= 0 && this.cars[see.hit] && !gone.has(see.hit) && !this.cars[see.hit].dataset.busy) this.shake(see.hit);
         if (see.hit === -3 || see.hit === -4) this.layers.fence.animate([0, 5, -4, 2, 0].map(k => ({ transform: `translate(${Math.cos(a) * k}px,${Math.sin(a) * k}px)` })), { duration: 260 });
         if (see.hit === -4) L.gates.forEach(k => { if (!gone.has(k.by) && this.cars[k.by] && !this.cars[k.by].dataset.busy) this.shake(k.by); }); // "I have the key"
-      }, there);
-      return { free: false, ms };
+    }
+    // Dragging: hold car i at s cells along its way, and let it roll back
+    hold(i, line, s) { const p = line(s); this.inner(i).style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.a}deg)`; }
+    release(i, line, s) {
+      const g = this.cars[i], m = this.inner(i); m.style.transform = ''; if (Math.abs(s) < .02) return;
+      g.dataset.busy = 1; this.go(i, line, [0, .25, .5, .75, 1].map(k => [k, s * (1 - k) * (1 - k)]), 220).onfinish = e => { e.target.cancel(); delete g.dataset.busy; };
     }
     wakeRed(i = 0) { this.cars[i].setAttribute('class', 'car ready'); }
     // A hand that points at the end of car i that faces d

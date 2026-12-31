@@ -68,7 +68,7 @@
     const W = innerWidth, H = innerHeight, low = H <= 480 && W > H;
     const top = $('bMap').getBoundingClientRect().bottom || 64, foot = H - ($('bHint').getBoundingClientRect().top || H - 80);
     const pad = low ? { t: 16, b: 16, l: 96, r: 96 } : { t: top + 18, b: foot + 14, l: 16, r: 16 };
-    const u = Math.min((W - pad.l - pad.r) / (L.w * 100 + 30), (H - pad.t - pad.b) / (L.h * 100 + 30), Math.min(W, H) / 430);
+    const u = Math.min((W - pad.l - pad.r) / (L.w * 100 + look().pad), (H - pad.t - pad.b) / (L.h * 100 + look().pad), Math.min(W, H) / 430);
     const x = L.w * 50 - (pad.l + (W - pad.l - pad.r) / 2) / u, y = L.h * 50 - (pad.t + (H - pad.t - pad.b) / 2) / u;
     view = { x, y, w: W / u, h: H / u };
     scene.setAttribute('viewBox', [x, y, W / u, H / u].join(' '));
@@ -79,8 +79,9 @@
       const x = L.w * 50 + (r() - .5) * M * 2, y = L.h * 50 + (r() - .5) * M * 2, kind = t.deco[Math.floor(r() * t.deco.length)];
       const q = kind === 'tree' || kind === 'pine' ? 95 : 60;
       if (x > -q && y > -q && x < L.w * 100 + q && y < L.h * 100 + q) continue;
-      if (spots.some(s => Math.hypot(s[0] - x, s[1] - y) < 112)) continue;
-      spots.push([x, y]); out.push(`<g transform="translate(${x | 0} ${y | 0})">${Art.DECO[kind](t)}</g>`);
+      if (look().avoid(L, x, y, q * .6)) continue;
+      if (spots.some(s => Math.hypot(s[0] - x, s[1] - y) < (look().planter ? 260 : 112))) continue;
+      spots.push([x, y]); out.push(`<g transform="translate(${x | 0} ${y | 0})">${look().planter ? Art.R(-58, -50, 116, 116, 30, '#0000001c') + Art.R(-58, -58, 116, 116, 30, '#ffffff') + Art.R(-48, -48, 96, 96, 22, t.g) + `<g transform="scale(.72)">${Art.DECO[kind === 'tuft' || kind === 'flower' ? 'bush' : kind](t)}</g>` : Art.DECO[kind](t)}</g>`);
     }
     return out.join('');
   };
@@ -89,7 +90,7 @@
     gone = new Set((state?.gone || []).filter(i => L.cars[i])); bumps = state?.bumps | 0; misses = 0;
     if (gone.size >= L.cars.length) gone.clear();
     const t = theme(n);
-    document.body.style.setProperty('--g', t.g); document.querySelector('meta[name=theme-color]').content = t.g;
+    const g0 = look().ground(t); document.body.style.setProperty('--g', g0); document.querySelector('meta[name=theme-color]').content = g0;
     scene.innerHTML = ''; size(); board?.stop();
     el(scenery(t), scene); board = new Board(scene, { row: LEVELS[n - 1], theme: t, seed: n * 101, gone, labels: T() });
     L = board.L; board.layers.fx.style.pointerEvents = 'none';
@@ -105,7 +106,7 @@
   // ---------- Moves ----------
   const freeEnd = c => Rules.wayOut(L, Rules.grid(L, gone), gone, c);
   // side: the direction of the end that was touched. It only matters for a two-way bus.
-  function press(id, side) {
+  function press(id, side, from) {
     const c = L.cars[id], g = board.cars[id];
     if (!g || gone.has(id) || g.dataset.busy) return;
     clearHint();
@@ -116,7 +117,7 @@
     }
     let d = c.d; if (c.bus) { d = side !== undefined && side % 2 === c.d % 2 ? side : freeEnd(c); if (d < 0) d = c.d; }
     const me = run, far = Math.ceil(Math.max(view.w, view.h) / 100);
-    const { free, ms } = board.drive(id, d, far, { go: c => SND.go(c.len > 2 || c.wid > 1), gate: SND.gate, bump: SND.bump });
+    const { free, ms } = board.drive(id, d, far, { go: c => SND.go(c.len > 2 || c.wid > 1), gate: SND.gate, bump: SND.bump }, from);
     if (free) {
       misses = 0; count(); checkReady();
       if (gone.size === L.cars.length) setTimeout(() => me === run && won(), ms * .75);
@@ -174,7 +175,7 @@
     }
   }
 
-  // ---------- Touch: a tap or a swipe on a car drives it forward. A bus goes toward the end that was touched, or the way of the swipe ----------
+  // ---------- Touch: tap a car or drag it. A bus goes toward the end that was tapped, or the way it is dragged ----------
   const fingers = new Map(), spot = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(scene.getScreenCTM().inverse());
   const sideOf = (c, p) => { const [x, y] = board.middle(c); return c.d % 2 ? (p.y > y ? 1 : 3) : (p.x > x ? 0 : 2); };
   scene.addEventListener('pointerdown', e => {
@@ -184,17 +185,34 @@
       let best = 50;
       L.cars.forEach(c => { if (gone.has(c.id)) return; const dx = Math.max(c.x * 100 - p.x, 0, p.x - (c.x + c.w) * 100), dy = Math.max(c.y * 100 - p.y, 0, p.y - (c.y + c.h) * 100), d = Math.hypot(dx, dy); if (d < best) { best = d; g = board.cars[c.id]; } });
     }
-    if (g) fingers.set(e.pointerId, { id: +g.dataset.id, side: sideOf(L.cars[+g.dataset.id], p), x: e.clientX, y: e.clientY, run });
+    if (g && ![...fingers.values()].some(f => f.id === +g.dataset.id)) fingers.set(e.pointerId, { id: +g.dataset.id, p, side: sideOf(L.cars[+g.dataset.id], p), x: e.clientX, y: e.clientY, run });
   });
-  addEventListener('pointermove', e => {
-    const f = fingers.get(e.pointerId); if (!f) return;
-    const dx = e.clientX - f.x, dy = e.clientY - f.y;
-    if (Math.hypot(dx, dy) < 26) return;
-    fingers.delete(e.pointerId);
-    if (f.run === run) press(f.id, L.cars[f.id].d % 2 ? (dy > 0 ? 1 : 3) : (dx > 0 ? 0 : 2));
-  });
-  addEventListener('pointerup', e => { const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); if (f && f.run === run) press(f.id, f.side); });
-  addEventListener('pointercancel', e => fingers.delete(e.pointerId));
+  // Dragging: the car follows the finger along its way. It drives off once it is pulled far enough,
+  // and rolls back if something is in the way or it is let go too soon.
+  const pull = (f, e) => {
+    const c = L.cars[f.id], p = spot(e), v = c.d % 2 ? p.y - f.p.y : p.x - f.p.x;
+    if (f.d === undefined) {
+      if (Math.hypot(e.clientX - f.x, e.clientY - f.y) < 9) return;
+      if (board.cars[f.id].dataset.busy || gone.has(f.id)) return void fingers.delete(e.pointerId);
+      if (Rules.mustWait(L, gone, c)) { fingers.delete(e.pointerId); return press(f.id); }
+      clearHint(); clearTimeout(hintTimer);
+      f.d = c.bus ? (c.d % 2 ? (v > 0 ? 1 : 3) : (v > 0 ? 0 : 2)) : c.d;
+      f.see = Rules.look(L, Rules.grid(L, gone), gone, c, f.d); f.line = board.line(c, f.d); board.cars[f.id].dataset.busy = 1;
+    }
+    const s = v * (f.d < 2 ? 1 : -1) / 100, end = f.see.free ? 99 : f.see.steps + (f.see.hit <= -3 ? .03 : .12);
+    f.s = s < 0 ? Math.max(-.07, s * .15) : Math.min(s, end);
+    if (f.see.free && f.s > .9) { fingers.delete(e.pointerId); return letGo(f); }
+    board.hold(f.id, f.line, f.s);
+    if (!f.see.free && f.s >= end && !f.hit) { f.hit = true; bumps++; board.knock(f.id, f.d, f.see, f.line(end), { bump: SND.bump }); miss(); }
+    if (f.s < end - .3) f.hit = false;
+  };
+  const letGo = f => {
+    const g = board.cars[f.id]; delete g.dataset.busy;
+    if (f.see.free && f.s > .3) { board.inner(f.id).style.transform = ''; press(f.id, f.d, f.s); } else { board.release(f.id, f.line, f.s); nudge(); }
+  };
+  addEventListener('pointermove', e => { const f = fingers.get(e.pointerId); if (!f) return; if (f.run !== run) return void fingers.delete(e.pointerId); pull(f, e); });
+  const up = e => { const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); if (!f || f.run !== run) return; if (f.d !== undefined) letGo(f); else if (e.type === 'pointerup') press(f.id, f.side); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
   scene.addEventListener('keydown', e => { const g = e.target.closest('.car'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(+g.dataset.id); } });
   addEventListener('contextmenu', e => e.preventDefault());
 

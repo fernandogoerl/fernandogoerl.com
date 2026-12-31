@@ -3,7 +3,7 @@
 // The new version is saved in the background and shows up the next time the game is opened.
 // All files change together, so an old file never runs with a new one.
 const CACHE = 'last-car-out-3';
-const FILES = ['./', 'style.css', 'rules.js', 'levels.js', 'lang.js', 'art.js', 'board.js', 'lessons.js', 'game.js', 'fonts/baloo-2.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'style.css', 'rules.js', 'levels.js', 'lang.js', 'art.js', 'looks.js', 'board.js', 'lessons.js', 'game.js', 'fonts/baloo-2.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE)
   .then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
