@@ -20,7 +20,7 @@ When a fact changes, also update the matching answer in `assets/ask.js`. Links l
 
 ## Change the styles or scripts
 
-Raise the number in `site.css?v=3`, `dots.js?v=3` and `ask.js?v=3` in both HTML pages, so browsers don't keep an old copy.
+Raise the number in `site.css?v=3`, `dots.js?v=4` and `ask.js?v=3` in both HTML pages, so browsers don't keep an old copy.
 
 ## Add a project
 
