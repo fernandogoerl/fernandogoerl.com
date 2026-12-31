@@ -35,4 +35,4 @@ Raise the number in `site.css?v=3`, `dots.js?v=4` and `ask.js?v=3` in both HTML 
 
 ## Update Last Car Out
 
-Copy the new game files into `games/last-car-out/`, but keep the font and home screen tags in `index.html`, the first line of `style.css`, and `sw.js`, the manifest, icons and `fonts/`. Then raise the number in `last-car-out-2` in `sw.js`. Devices that saved the game show the new version the second time it's opened.
+Copy the new game files into `games/last-car-out/`, but keep the font and home screen tags in `index.html`, the first line of `style.css`, and `sw.js`, the manifest, icons and `fonts/`. Then, in `sw.js`, list any new files and raise the number in `CACHE`. Without that, devices that saved the game never get the update. They show the new version the second time it's opened.

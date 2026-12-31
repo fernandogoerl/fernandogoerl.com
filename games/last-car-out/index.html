@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Last Car Out</title>
-<meta name="description" content="Last Car Out is a parking lot puzzle game for kids with 1,000 levels. Tap cars to drive them straight out of a crowded lot, in the right order, until the red car can leave last. Flat, colourful top-down cartoon cars with eyes, fences, trees and changing scenery. Also known as a parking jam, unblock or car escape game.">
+<meta name="description" content="Last Car Out is a parking lot puzzle game for kids with 1,000 levels. Tap cars to drive them straight out of a crowded lot, in the right order, until the red car can leave last. Has two-way buses, fences, turn signs, locked gates and short animated lessons, in English and Brazilian Portuguese. Also known as a parking jam, unblock or car escape game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8fd06a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,45 +16,61 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg id="scene" aria-label="Parking lot"></svg>
+<svg id="scene" data-a="aLot"></svg>
 
 <div id="hud" hidden>
-  <button id="bMap" class="round" aria-label="All levels"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+  <button id="bMap" class="round" data-a="aMap"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
   <div id="title"><b id="num"></b><span id="left"></span></div>
-  <button id="bAgain" class="round" aria-label="Start this level again"><svg viewBox="0 0 24 24"><path class="ln" d="M5 12a7 7 0 1 0 2.4-5.3M5 3.5V8h4.5"/></svg></button>
-  <button id="bHint" class="round big" aria-label="Show me a car that can go"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM8.5 18.5h7V20h-7zM10 21h4v1.2h-4z"/></svg></button>
+  <button id="bAgain" class="round" data-a="aAgain"><svg viewBox="0 0 24 24"><path class="ln" d="M5 12a7 7 0 1 0 2.4-5.3M5 3.5V8h4.5"/></svg></button>
+  <button id="bHint" class="round big" data-a="aHint"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM8.5 18.5h7V20h-7zM10 21h4v1.2h-4z"/></svg></button>
 </div>
 
 <section id="home">
   <h1>Last Car <br>Out</h1>
-  <button id="bPlay" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l13-7.8a1 1 0 0 0 0-1.8l-13-7.8A1 1 0 0 0 7 4.2z"/></svg><span id="playLabel">Play</span></button>
+  <button id="bPlay"><svg viewBox="0 0 24 24"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l13-7.8a1 1 0 0 0 0-1.8l-13-7.8A1 1 0 0 0 7 4.2z"/></svg><span id="playLabel">Play</span></button>
+  <div class="langs"><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt-BR">Português</button></div>
 </section>
 
 <section id="win" hidden>
-  <div class="card" role="dialog" aria-label="Level finished">
+  <div class="card" role="dialog" aria-labelledby="winText">
     <div id="stars"></div>
     <h2 id="winText"></h2>
-    <button id="bNext" aria-label="Next level"><svg viewBox="0 0 24 24"><path d="M3 9.5h9V4.8a1 1 0 0 1 1.7-.7l7.2 7.2a1 1 0 0 1 0 1.4l-7.2 7.2a1 1 0 0 1-1.7-.7v-4.7H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/></svg></button>
+    <button id="bNext" class="go" data-a="aNext"><svg viewBox="0 0 24 24"><path d="M3 9.5h9V4.8a1 1 0 0 1 1.7-.7l7.2 7.2a1 1 0 0 1 0 1.4l-7.2 7.2a1 1 0 0 1-1.7-.7v-4.7H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/></svg></button>
+  </div>
+</section>
+
+<section id="tip" hidden>
+  <div id="tipCard" class="card" role="dialog" aria-labelledby="tipText">
+    <svg id="demo" aria-hidden="true"></svg>
+    <p id="tipText" aria-live="polite"></p>
+    <div id="dots"></div>
+    <button id="bTip" class="go" data-a="aNext"><svg viewBox="0 0 24 24"><path d="M3 9.5h9V4.8a1 1 0 0 1 1.7-.7l7.2 7.2a1 1 0 0 1 0 1.4l-7.2 7.2a1 1 0 0 1-1.7-.7v-4.7H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/></svg></button>
   </div>
 </section>
 
 <section id="map" hidden>
   <header>
-    <button id="bBack" class="round" aria-label="Back to the game"><svg viewBox="0 0 24 24"><path class="ln" d="M14.5 5l-7 7 7 7"/></svg></button>
-    <h2>Levels</h2>
-    <button id="bGear" class="round" aria-label="Settings for grown-ups"><svg viewBox="0 0 24 24"><path class="ln" d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle class="ln" cx="16" cy="7" r="2.6"/><circle class="ln" cx="8" cy="17" r="2.6"/></svg></button>
+    <button id="bBack" class="round" data-a="aBack"><svg viewBox="0 0 24 24"><path class="ln" d="M14.5 5l-7 7 7 7"/></svg></button>
+    <h2 data-t="levels"></h2>
+    <button id="bGear" class="round" data-a="aGear"><svg viewBox="0 0 24 24"><path class="ln" d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle class="ln" cx="16" cy="7" r="2.6"/><circle class="ln" cx="8" cy="17" r="2.6"/></svg></button>
   </header>
   <div id="set" hidden>
-    <label>Sound <input type="checkbox" id="sSound" checked></label>
-    <label>Open all levels <input type="checkbox" id="sOpen"></label>
-    <button id="sReset">Erase progress</button>
+    <label><span data-t="sound"></span> <input type="checkbox" id="sSound" checked></label>
+    <label><span data-t="open"></span> <input type="checkbox" id="sOpen"></label>
+    <button id="bHow" data-t="how"></button>
+    <div class="langs"><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt-BR">Português</button></div>
+    <button id="sReset"></button>
   </div>
   <div id="list"></div>
 </section>
 
 <script src="rules.js"></script>
 <script src="levels.js"></script>
+<script src="lang.js"></script>
 <script src="art.js"></script>
+<script src="looks.js"></script>
+<script src="board.js"></script>
+<script src="lessons.js"></script>
 <script src="game.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
