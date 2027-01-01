@@ -10,7 +10,8 @@
   const unknown = `That isn't on my resume, and I'd rather not make something up. [Email me](${mail}) and I'll answer it myself.`;
   // The first pattern that matches wins, so the specific ones come first. A number at the end picks what the dots show.
   const answers = [
-    [/\b(java|php|laravel|vue|svelte|ruby|rails|golang|rust|kotlin|swift|c\+\+|c#|\.net|django|azure|gcp|kubernetes|docker|mongo\w*|postgres\w*|salary|age)(?!\w)/, unknown],
+    [/\b(batter\w+|tray|windows|desktop|peripherals?|c#|(dot)?net|logitech|xbox)(?!\w)/, `I built [Peripheral Battery Tray](battery-tray), a small Windows app, with C# and .NET. It shows the battery level of wireless controllers, keyboards, mice and headsets next to the clock.`, 3],
+    [/\b(java|php|laravel|vue|svelte|ruby|rails|golang|rust|kotlin|swift|c\+\+|django|azure|gcp|kubernetes|docker|mongo\w*|postgres\w*|salary|age)(?!\w)/, unknown],
     [/\b(hire|hiring|available|availability|freelance|contact|e-?mail|phone|call|reach|linkedin|talk|open to work|looking for|new job|job offer)\b/, `The best way to reach me is [email](${mail}). I'm also on [LinkedIn](https://www.linkedin.com/in/fernandogoerl/).`],
     [/\b(ai|a\.i\.|artificial|llms?|gpt|claude|copilot|machine learning|vibe|agents?|prompts?)\b/, `I lead AI development at [TinyEYE](tinyeye) and own the architecture, so the product can keep growing. That covers AI-powered development, and cleaning up vibe code too.`],
     [/\b(react|next\.?js|udacity)\b/, `I finished the [React Development Nanodegree](study) at Udacity in 2018, and I list React and Next.js among my [skills](skills). Angular is what I've used at [Numo](numo), [RCA Digital](rca) and [TinyEYE](tinyeye).`],
@@ -24,7 +25,7 @@
     [/\b(html|css|sass|javascript|jquery|wordpress|bootstrap|websites?)\b/, `I made sites in HTML, CSS, JavaScript, jQuery and WordPress for [Grupo Sortimentos](sortimentos), and used Sass and Bootstrap at [RCA Digital](rca). Before that, every trade fair at [Cia das Feiras](feiras) needed its own website.`],
     [/\b(lead|led|leads|leader|leadership|manage\w*|mentor\w*|teams?|scrum|agile|review\w*|architect\w*)\b/, `At [TinyEYE](tinyeye) I lead the team and own the architecture. I run stand-ups, sprint planning and retrospectives, and mentor through pair programming and code reviews. Earlier I was IT manager at [Expovest](expovest) and [Cia das Feiras](feiras).`],
     [/\b(design\w*|ux|ui|photoshop|adobe|graphics?)\b/, `I was a web and graphic designer at [Expovest](expovest) and the main web designer at [Cia das Feiras](feiras). I also studied [multimedia production](study:4) and hold two Adobe certificates.`],
-    [/\b(nfc|nfc ?lab|tags?|pets?|side projects?|projects?|built|portfolio)\b/, `[NFC Lab](nfc-lab) is the big one: tags that open a page when you tap them with a phone. I built its website and the system behind it. I also make [small games](games).`, 3],
+    [/\b(nfc|nfc ?lab|tags?|pets?|side projects?|projects?|built|portfolio)\b/, `[NFC Lab](nfc-lab) is the big one: tags that open a page when you tap them with a phone. I built its website and the system behind it. I also made [Peripheral Battery Tray](battery-tray), a Windows app, and [small games](games).`, 3],
     [/\b(games?|hobb\w+|fun|outside work|free time|matemax|minesweeper|last car out|stuck car)\b/, `Yes, outside work. Last Car Out, Minesweeper, Food Champions, Matemax and O Tesouro Perdido all run in your browser, on [the games page](${gamesPage}).`, 3],
     [/\b(stud\w+|degrees?|education|university|college|school|certificat\w+|courses?|computer science|multimedia|unisinos|senac)\b/, `I studied [computer science at Unisinos](study:0) from 2007 to 2012, and [multimedia production at Senac](study:4) from 2014 to 2017.`],
     [/\b(languages?|speak|english|portuguese|spanish|french)\b/, `Portuguese and English, plus limited working Spanish and elementary French. They're listed under [education](education).`],
@@ -48,7 +49,7 @@
       const a = document.createElement('a');
       const page = /^(mailto:|https:|games\/)/.test(m[2]);
       a.href = page ? m[2] : '#' + m[2].split(':')[0];
-      if (!page && !/^(nfc-lab|games|skills|education)$/.test(m[2])) a.dataset.to = m[2];
+      if (!page && !/^(nfc-lab|battery-tray|games|skills|education)$/.test(m[2])) a.dataset.to = m[2];
       words(m[1], a); out.append(a);
     });
   };

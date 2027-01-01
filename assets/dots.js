@@ -16,7 +16,7 @@
     ['TinyEYE, team lead', '2023 to today', 'tinyeye', 16.33, 3.67]
   ];
   const skills = [['Front end', 'Angular, TypeScript, React, Next.js', 'skills', .27, .24], ['Back end and cloud', 'Python, Flask, MySQL, AWS', 'skills', .73, .24], ['AI', 'AI-powered development, architecture', 'skills', .27, .68], ['Team and product', 'Mentoring, code review, Scrum', 'skills', .73, .68]];
-  const projects = [['NFC Lab', 'Tags you tap with your phone', 'nfc-lab', .27, .42], ['Last Car Out', 'A puzzle game for kids', 'games', .73, .42]];
+  const projects = [['NFC Lab', 'Tags you tap with your phone', 'nfc-lab', .27, .2], ['Peripheral Battery Tray', 'A Windows app', 'battery-tray', .73, .2], ['Last Car Out', 'A puzzle game for kids', 'games', .5, .67]];
 
   const cv = document.querySelector('.stage canvas'), cx = cv.getContext('2d'), stage = cv.parentElement;
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -37,9 +37,9 @@
     return a;
   }));
 
-  // Two small drawings, a round tag and a car seen from above, turned into points
+  // A small drawing for each project, in the same order, turned into points: a round tag, a battery and a car seen from above
   const shapes = (() => {
-    const S = 84, c = document.createElement('canvas'); c.width = S * 2; c.height = S;
+    const S = 84, c = document.createElement('canvas'); c.width = S * 3; c.height = S;
     const g = c.getContext('2d', {willReadFrequently: true}), box = (x, y, a, b, r) => { g.beginPath(); g.roundRect(x, y, a, b, r); g.fill(); };
     g.scale(S / 96, S / 96); // drawn on a 96 by 96 grid
     g.arc(48, 48, 46, 0, 7); g.fill();
@@ -47,12 +47,16 @@
     g.beginPath(); g.arc(28, 48, 5, 0, 7); g.fill();
     for (const r of [18, 32, 46]) { g.beginPath(); g.arc(28, 48, r, -.75, .75); g.stroke(); }
     g.globalCompositeOperation = 'source-over'; g.translate(96, 0);
+    box(2, 22, 82, 52, 12); box(86, 38, 8, 20, 3);
+    g.globalCompositeOperation = 'destination-out'; box(9, 29, 68, 38, 6);
+    g.globalCompositeOperation = 'source-over'; for (const x of [14, 35, 56]) box(x, 34, 16, 28, 3);
+    g.translate(96, 0);
     box(16, 6, 24, 84, 6); box(58, 6, 24, 84, 6); box(4, 13, 88, 70, 17);
     g.globalCompositeOperation = 'destination-out'; box(50, 21, 32, 54, 12);
     g.globalCompositeOperation = 'source-over';
     for (const y of [35, 61]) { g.beginPath(); g.arc(68, y, 7, 0, 7); g.fill(); }
-    const px = g.getImageData(0, 0, S * 2, S).data, out = [[], []];
-    for (let y = 0; y < S; y++) for (let x = 0; x < S * 2; x++) if (px[(y * S * 2 + x) * 4 + 3] > 128) out[x / S | 0].push([x % S / S - .5, y / S - .5]);
+    const px = g.getImageData(0, 0, S * 3, S).data, out = [[], [], []];
+    for (let y = 0; y < S; y++) for (let x = 0; x < S * 3; x++) if (px[(y * S * 3 + x) * 4 + 3] > 128) out[x / S | 0].push([x % S / S - .5, y / S - .5]);
     return out;
   })();
 
@@ -86,9 +90,9 @@
       place(1, skills, R);
     }
     if (mode === 3) {
-      const R = Math.min(w * .42, h * .62);
+      const R = Math.min(w * .42, h * .36), n = N / projects.length;
       for (let i = 0; i < N; i++) {
-        const p = mix(i), k = i * 2 < N ? 0 : 1, set = shapes[k], half = N / 2, q = set[Math.floor((i - k * half) / half * set.length) % set.length] || set[0];
+        const p = mix(i), k = Math.min(i / n | 0, projects.length - 1), set = shapes[k], q = set[Math.floor((i - k * n) / n * set.length) % set.length] || set[0];
         p.tx = projects[k][3] * w + q[0] * R; p.ty = projects[k][4] * h + q[1] * R; p.tr = R / 84 * .56;
       }
       place(2, projects, R / 2);
