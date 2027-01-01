@@ -4,7 +4,7 @@ window.TEXT = {
     play: 'Play', level: 'Level', levels: 'Levels', sound: 'Sound', open: 'Open all levels', how: 'How to play', language: 'Language',
     erase: 'Erase progress', sure: 'Tap again to erase all stars', erased: 'Erased', finished: 'You finished every level!',
     praise: ['Great driving!', 'You did it!', 'Beep beep!', 'Everyone is out!', 'Vroom!', 'Super parking!'],
-    aMap: 'All levels', aAgain: 'Start this level again', aHint: 'Show me a car that can go', aNext: 'Next', aBack: 'Back to the game', aGear: 'Settings for grown-ups', aLot: 'Parking lot',
+    aMap: 'All levels', aAgain: 'Start this level again', aHint: 'Show me a car that can go', aNext: 'Next', aTime: 'Your time', aBack: 'Back to the game', aGear: 'Settings for grown-ups', aLot: 'Parking lot',
     aRed: 'red car, leaves last', aBus: 'two-way bus', aCar: 'car',
     tip: {
       goal: 'The red car is asleep, stuck in a full parking lot. Help it get out!',
@@ -21,7 +21,7 @@ window.TEXT = {
     play: 'Jogar', level: 'Fase', levels: 'Fases', sound: 'Som', open: 'Liberar todas as fases', how: 'Como jogar', language: 'Idioma',
     erase: 'Apagar progresso', sure: 'Toque de novo para apagar as estrelas', erased: 'Apagado', finished: 'Você terminou todas as fases!',
     praise: ['Mandou bem!', 'Você conseguiu!', 'Bi bi!', 'Todo mundo saiu!', 'Vrum!', 'Que motorista!'],
-    aMap: 'Todas as fases', aAgain: 'Recomeçar esta fase', aHint: 'Mostrar um carro que pode sair', aNext: 'Próximo', aBack: 'Voltar ao jogo', aGear: 'Ajustes para adultos', aLot: 'Estacionamento',
+    aMap: 'Todas as fases', aAgain: 'Recomeçar esta fase', aHint: 'Mostrar um carro que pode sair', aNext: 'Próximo', aTime: 'Seu tempo', aBack: 'Voltar ao jogo', aGear: 'Ajustes para adultos', aLot: 'Estacionamento',
     aRed: 'carro vermelho, sai por último', aBus: 'ônibus de duas frentes', aCar: 'carro',
     tip: {
       goal: 'O carro vermelho está dormindo, preso no estacionamento cheio. Ajude ele a sair!',

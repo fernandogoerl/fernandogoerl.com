@@ -33,7 +33,17 @@ h1{margin:0;font-size:clamp(58px,17vmin,120px);line-height:.95;font-weight:800;c
 @keyframes breathe{50%{transform:scale(1.05)}}
 
 #hud:has(~#win:not([hidden])) #bHint{visibility:hidden}
-#win{position:fixed;inset:0;display:grid;place-items:end center;padding:16px 16px max(8vh,24px);pointer-events:none}
+#win{position:fixed;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}
+#win .card{width:min(440px,100%);padding:30px 32px 38px;border-radius:44px;animation-name:rise}
+#win h2{font-size:38px;margin-top:6px}
+#win #stars svg{width:92px;height:92px}#win #stars svg:nth-child(2){width:120px;height:120px}
+#win .go{width:180px;height:96px;border-radius:48px;margin-top:20px}#win .go svg{width:60px}
+#time{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:28px;font-weight:800;color:#5b6784;font-variant-numeric:tabular-nums}#time svg{width:32px;height:32px}
+@keyframes rise{from{transform:translateY(100vh)}}
+@media (max-height:560px){
+  #win .card{padding:14px 28px 24px}#win h2{font-size:30px;margin-top:2px}#time{margin-top:6px;font-size:24px}
+  #win #stars svg{width:68px;height:68px}#win #stars svg:nth-child(2){width:88px;height:88px}#win .go{width:160px;height:76px;margin-top:12px}
+}
 .card{pointer-events:auto;background:#fff;border-radius:36px;padding:20px 36px 28px;text-align:center;box-shadow:0 8px 0 #0000002e;animation:up .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes up{from{transform:translateY(120%)}}
 h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
@@ -84,8 +94,7 @@ h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
 .smile{transform-box:fill-box;transform-origin:50% 50%}.d3 .smile{transform:scaleX(-1)}
 .pop{animation:pop .4s cubic-bezier(.2,1.6,.4,1) backwards}
 @keyframes pop{from{transform:scale(0)}}
-.lid{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s infinite}
-@keyframes blink{0%,94%,100%{transform:scaleX(1)}97%{transform:scaleX(.08)}}
+.lid{transform-box:fill-box;transform-origin:50% 50%}
 .zz{opacity:0;animation:zz 2.7s linear infinite}
 @keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(26px,-58px) scale(1.2)}}
 .ready .zz,.ready .shut,.asleep .open{display:none}
@@ -108,4 +117,4 @@ h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
   .card{padding:12px 30px 20px}.go{height:68px;margin-top:8px}
 }
 @media (min-aspect-ratio:4/5){h1{font-size:clamp(44px,13vmin,120px);white-space:nowrap}h1 br{display:none}}
-@media (prefers-reduced-motion:reduce){.sway,.lid,.zz,#bPlay,.go,.ready .ring,.ready .bob{animation:none}.zz{opacity:1}.ready .ring{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.sway,.zz,#bPlay,.go,.ready .ring,.ready .bob{animation:none}.zz{opacity:1}.ready .ring{opacity:.8}}

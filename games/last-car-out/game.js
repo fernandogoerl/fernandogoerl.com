@@ -85,9 +85,17 @@
     }
     return out.join('');
   };
+  // The hidden clock: only counts while the lot is on screen, so lessons, the level list and a locked phone don't count
+  let spent = 0, last = 0;
+  const tick = () => {
+    const now = performance.now(), d = Math.min(now - last, 1000); last = now;
+    if (L && gone.size < L.cars.length && !document.hidden && $('home').hidden && $('map').hidden && $('tip').hidden) spent += d;
+  };
+  setInterval(tick, 200);
+  const clock = ms => { const s = Math.max(1, Math.round(ms / 1000)), two = v => String(v).padStart(2, '0'), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + two(m) : m) + ':' + two(s % 60); };
   function start(level, state) {
     n = Math.max(1, Math.min(LEVELS.length, level)); L = Rules.parse(LEVELS[n - 1]); run++;
-    gone = new Set((state?.gone || []).filter(i => L.cars[i])); bumps = state?.bumps | 0; misses = 0;
+    gone = new Set((state?.gone || []).filter(i => L.cars[i])); bumps = state?.bumps | 0; misses = 0; spent = state?.spent | 0; last = performance.now();
     if (gone.size >= L.cars.length) gone.clear();
     const t = theme(n);
     const g0 = look().ground(t); document.body.style.setProperty('--g', g0); document.querySelector('meta[name=theme-color]').content = g0;
@@ -116,7 +124,7 @@
       return miss();
     }
     let d = c.d; if (c.bus) { d = side !== undefined && side % 2 === c.d % 2 ? side : freeEnd(c); if (d < 0) d = c.d; }
-    const me = run, far = Math.ceil(Math.max(view.w, view.h) / 100);
+    tick(); const me = run, far = Math.ceil(Math.max(view.w, view.h) / 100);
     const { free, ms } = board.drive(id, d, far, { go: c => SND.go(c.len > 2 || c.wid > 1), gate: SND.gate, bump: SND.bump }, from);
     if (free) {
       misses = 0; count(); checkReady();
@@ -165,6 +173,7 @@
     save.stars[n] = Math.max(save.stars[n] | 0, stars); store(); clearTimeout(hintTimer);
     $('stars').innerHTML = [1, 2, 3].map(i => Art.starIcon(i <= stars)).join('');
     $('winText').textContent = n === LEVELS.length ? T().finished : T().praise[n % T().praise.length];
+    $('timeText').textContent = clock(spent); $('time').setAttribute('aria-label', T().aTime + ' ' + clock(spent));
     $('win').hidden = false; SND.win(); for (let i = 1; i <= stars; i++) tone(700 + i * 200, 1100 + i * 200, .15, 'sine', .15, .2 + i * .25);
     $('bNext').focus({ preventScroll: true, focusVisible: false });
     if (calm) return;
@@ -273,8 +282,8 @@
 
   // ---------- Go ----------
   const hot = window.claude?.hot;
-  hot?.snapshot?.(() => $('hud').hidden ? {} : { n, gone: [...gone], bumps });
+  hot?.snapshot?.(() => $('hud').hidden ? {} : { n, gone: [...gone], bumps, spent });
   const boot = s => s?.n ? play(s.n, s) : home();
   speak(); home(); if (hot?.ready) hot.ready(boot); else if (hot?.data) boot(hot.data);
-  window.game = { play, press, hint, lesson, get state() { return { n, L, gone, bumps }; } };
+  window.game = { play, press, hint, lesson, get state() { return { n, L, gone, bumps, spent }; } };
 }

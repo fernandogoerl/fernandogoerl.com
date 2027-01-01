@@ -41,6 +41,7 @@
           ${Art.shadow(c.w, c.h, c.d)}<g class="d${c.d}" transform="rotate(${c.d * 90})">${Art.car(c.size, col, v, main, keys.includes(i) ? colour(i) : null)}</g>
           ${main ? [0, .9, 1.8].map(s => `<path class="zz" style="animation-delay:${s}s" d="M24 -34h18l-18 20h18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('') : ''}
           <rect class="hit" x="${-c.w * 50}" y="${-c.h * 50}" width="${c.w * 100}" height="${c.h * 100}" rx="24" fill="transparent"/></g></g></g>`, this.layers.cars);
+        g.querySelector('.pop').onanimationend = e => e.target.classList.remove('pop');
         g.setAttribute('class', 'car' + (main ? ' asleep' : '')); g.dataset.id = i;
         const [x, y] = this.middle(c); g.setAttribute('transform', `translate(${x} ${y})`);
         if (o.labels) { g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', main ? o.labels.aRed : c.bus ? o.labels.aBus : o.labels.aCar); }
@@ -84,7 +85,9 @@
       const { L, gone } = this, c = L.cars[i], g = this.cars[i], see = Rules.look(L, Rules.grid(L, gone), gone, c, d), line = this.line(c, d);
       const [cx, cy] = this.middle(c), tail = [cx - DX[d] * c.w * 50, cy - DY[d] * c.h * 50];
       if (see.free) {
-        gone.add(i); g.classList.add('away'); g.removeAttribute('tabindex'); this.layers.cars.append(g); on.go?.(c);
+        gone.add(i); g.classList.add('away'); g.removeAttribute('tabindex');
+        // Drive over the others. Moving a node restarts its CSS animations, so the pop-in has to go first or the car blinks out and back.
+        g.querySelector('.pop')?.classList.remove('pop'); if (!g.classList.contains('ready')) this.layers.cars.append(g); on.go?.(c);
         this.puff(...tail); setTimeout(() => this.live && this.puff(...tail, 3), 130);
         const dist = Rules.route(L, c, d).steps.length + far + c.len, ms = 420 + dist * 42, back = from ? from : -.09, frames = [[0, from], [.1, back]], N = 60;
         for (let k = 1; k <= N; k++) frames.push([.1 + .9 * k / N, back + (dist - back) * Math.pow(k / N, 1.9)]);
@@ -122,5 +125,14 @@
     }
     stop() { this.live = false; }
   };
+  // Now and then one car on screen blinks, picked at random, so they never blink together however full the lot is
+  const blink = () => {
+    const cars = new Map();
+    document.querySelectorAll('.lid').forEach(l => { if (l.getClientRects().length) { const k = l.closest('.mv') || l.parentNode.parentNode; cars.set(k, [...(cars.get(k) || []), l]); } });
+    const all = [...cars.values()], lids = all[Math.floor(Math.random() * all.length)] || [];
+    lids.forEach(l => l.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(.08)' }, { transform: 'scaleX(1)' }], { duration: 240, easing: 'ease-in-out' }));
+    setTimeout(blink, 1200 + Math.random() * 2800);
+  };
+  if (!calm) setTimeout(blink, 1500);
   window.Board.el = el; window.Board.random = random; window.Board.calm = calm;
 }
