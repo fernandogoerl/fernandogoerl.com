@@ -20,12 +20,13 @@ When a fact changes, also update the matching answer in `assets/ask.js`. Links l
 
 ## Change the styles or scripts
 
-Raise the number in `site.css?v=4`, `dots.js?v=4` and `ask.js?v=4` in both HTML pages, so browsers don't keep an old copy.
+Raise the number in `site.css?v=5`, `dots.js?v=5` and `ask.js?v=5` in both HTML pages, so browsers don't keep an old copy.
 
 ## Add a project
 
 1. Put a picture in `assets/projects/`.
 2. In `index.html`, copy the `<article class="project">` block under Projects and change its text, picture and link.
+3. To show it in the dots too, add it to `projects` in `assets/dots.js` with a small drawing in `shapes`, and to the answers in `assets/ask.js`.
 
 ## Add a game
 
